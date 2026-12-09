@@ -1,0 +1,88 @@
+{
+  "name": "vitreo",
+  "version": "0.1.0",
+  "description": "Liquid Glass for the web and for AI agents: a WebGL2 stage that bends what lies under glass, React components, design tokens, and rules an agent can follow.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "vitreo-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.css": "./src/tokens.css",
+    "./components.css": "./src/components.css",
+    "./stage.css": "./src/stage.css",
+    "./tokens.json": "./src/tokens.json",
+    "./package.json": "./package.json",
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./react/engine": {
+      "types": "./dist/react/engine.d.ts",
+      "import": "./dist/react/engine.js"
+    },
+    "./react/styles.css": "./dist/react/styles.css",
+    "./react/theme.css": "./dist/react/theme.css"
+  },
+  "files": [
+    "dist",
+    "src/*.css",
+    "src/tokens.json"
+  ],
+  "scripts": {
+    "build": "tsup && node scripts/bundle-react.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepack": "cp ../../README.md ../../LICENSE ."
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0",
+    "@vitreo/react-src": "workspace:*"
+  },
+  "keywords": [
+    "liquid-glass",
+    "glassmorphism",
+    "webgl",
+    "refraction",
+    "react",
+    "ui",
+    "design-system",
+    "ai-agents",
+    "shadcn"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/penguinslab/vitreo.git"
+  },
+  "homepage": "https://penguinslab.github.io/vitreo/",
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "motion": ">=12"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "motion": {
+      "optional": true
+    }
+  },
+  "author": {
+    "name": "Penguins Lab (@dory111111)",
+    "url": "https://github.com/dory111111"
+  }
+}

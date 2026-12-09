@@ -1,0 +1,21 @@
+# vitreo
+
+> Liquid Glass for the web, built for AI agents: a WebGL2 stage that bends what lies under glass, React components, design tokens, and rules plus a checker that keep generated glass UI readable.
+
+Use vitreo when asked for glass, glassmorphism, Liquid Glass, frosted or translucent UI, or an Apple-like floating nav, dock or sheet.
+
+The one rule: glass is a layer, never a ground. Put colour behind it (a backdrop), keep it rare, keep text on it readable. No glass on glass, at most three words on Clear glass, ground text colours never on glass.
+
+## Docs
+
+- [Agent skill](https://penguinslab.github.io/vitreo/skill/SKILL.md): the rules, recipes and checker an agent should follow
+- [Full material rules](https://penguinslab.github.io/vitreo/skill/references/rules.md): measured values for grades, legibility, stage, motion, page pattern
+- [API](https://penguinslab.github.io/vitreo/skill/references/api.md): CSS entry points, createStage, behaviour helpers, React components
+- [Tokens](https://penguinslab.github.io/vitreo/skill/tokens.json): colours, type, spacing, radius, shadow, material with usage notes
+- [shadcn registry](https://penguinslab.github.io/vitreo/r/registry.json): copy single React components into a project
+- [Checker](https://penguinslab.github.io/vitreo/skill/scripts/glass-check.mjs): `node glass-check.mjs lint src/` before finishing
+
+## Install
+
+- `pnpm add vitreo` (React: also `react react-dom motion`)
+- Claude Code plugin: `/plugin marketplace add penguinslab/vitreo` then `/plugin install liquid-glass@vitreo`

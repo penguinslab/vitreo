@@ -1,1 +1,111 @@
 # vitreo
+
+**Liquid Glass for the web, made for AI agents.** Ask your agent for "a landing page with glass" and get one that bends light, moves like liquid, and stays readable.
+
+[Live demo](https://penguinslab.github.io/vitreo/) · [Agent skill](skills/liquid-glass/SKILL.md) · [API](skills/liquid-glass/references/api.md) · [Rules](skills/liquid-glass/references/rules.md)
+
+Glass is easy to generate and easy to get wrong: glass on glass, glass with nothing behind it, grey text that vanishes over a bright backdrop. vitreo ships the material **and** the judgement:
+
+- **A WebGL2 stage** that paints a section's backdrop and its text, and turns every glass element on it into a lens: edge refraction, chromatic split, rim light, liquid pieces that merge, jelly drag, ripples. It draws only while something moves, and falls back to CSS frosted glass without WebGL2.
+- **40 React components** (segmented control, slider, switch, sheets, menus, date picker, hold-to-confirm, loading states…) with refraction through HTML-in-Canvas where the browser has it.
+- **Design tokens** for both themes, with measured contrast for every glass fill over every backdrop colour.
+- **An agent skill** with the rules and recipes, and a **checker** (`glass-check.mjs`) that catches the usual mistakes before the agent says it is done.
+
+## Use it with an agent
+
+**Claude Code**
+
+```
+/plugin marketplace add penguinslab/vitreo
+/plugin install liquid-glass@vitreo
+```
+
+**Any agent** — point it at [`llms.txt`](https://penguinslab.github.io/vitreo/llms.txt), or copy `skills/liquid-glass/` into your agent's skills folder (it is a standard `SKILL.md` skill).
+
+Then just ask: *"Build a pricing page with Liquid Glass."* The skill tells the agent which grade of glass goes where, and to run the checker before finishing:
+
+```bash
+node skills/liquid-glass/scripts/glass-check.mjs lint src/
+```
+
+## Use it yourself
+
+```bash
+pnpm add vitreo
+```
+
+**HTML + CSS**
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/vitreo/src/tokens.css">
+<link rel="stylesheet" href="https://unpkg.com/vitreo/src/components.css">
+
+<body class="lgp" data-theme="light">
+  <nav class="lg lg--clear lg-nav">…</nav>
+  <section class="lg-backdrop">
+    <article class="lg lg-card"><h3>Glass on colour</h3><div class="lg-chip">A row</div></article>
+  </section>
+</body>
+```
+
+**Real refraction**
+
+```js
+import "vitreo/stage.css";
+import { createStage } from "vitreo";
+
+const stage = createStage(document.querySelector(".hero"));
+stage.addLens(document.querySelector(".hero .lg-card"), { frost: 12 });
+```
+
+**React**
+
+```tsx
+import "vitreo/react/styles.css";
+import { GlassProvider, Segmented, GlassSlider } from "vitreo/react";
+```
+
+Or copy one component and own it: `npx shadcn add https://penguinslab.github.io/vitreo/r/segmented.json`.
+
+## The rules in one screen
+
+1. **Glass is a layer, never a ground.** No colour behind it, no glass.
+2. **Never glass on glass.** Rows in a card are chips.
+3. **Clear glass carries three words at most.**
+4. **Text on glass uses glass ink**, not the page's muted or accent colours.
+5. **Hue lives in the backdrop.** Type and buttons stay neutral.
+6. **Refraction is a bonus.** Design the frosted state first; respect reduced motion and reduced transparency.
+
+The full spec, with every measured value, is in [`rules.md`](skills/liquid-glass/references/rules.md).
+
+## Browser support
+
+| | Refraction | Fallback |
+|---|---|---|
+| Stage (`createStage`) | WebGL2: Chrome, Edge, Safari, iOS, Firefox | CSS frosted glass |
+| React `GlassStage` | HTML-in-Canvas: Chrome 157+ | CSS blur and rim |
+| Nav / dock edge refraction | Chromium (`backdrop-filter: url()`) | CSS frosted glass |
+
+## Repository
+
+| Path | What |
+|---|---|
+| `packages/core` | The `vitreo` package: stage, helpers, tokens, CSS. Its build also bundles the React layer into `dist/react`. |
+| `packages/react` | Source of `vitreo/react` and the shadcn registry. |
+| `site` | The demo page (Vite), deployed to GitHub Pages with the registry under `/r/` and the skill under `/skill/`. |
+| `skills/liquid-glass` | The agent skill, rules, tokens and checker. |
+
+```bash
+pnpm install
+pnpm -r build
+pnpm -r test
+pnpm dev        # the demo page
+```
+
+## Credits
+
+Edge-band refraction was informed by [hyalite](https://github.com/VII-Cae/hyalite--liquid-glass) (MIT); no code was copied. "Liquid Glass" is Apple's name for the material; vitreo is not affiliated with Apple.
+
+## License
+
+MIT © Penguins Lab (@dory111111)

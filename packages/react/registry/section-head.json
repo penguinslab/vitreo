@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-head",
+  "type": "registry:ui",
+  "title": "section-head",
+  "dependencies": [
+    "act here"
+  ],
+  "registryDependencies": [
+    "@vitreo/button",
+    "@vitreo/glass-styles"
+  ],
+  "files": [
+    {
+      "path": "src/components/SectionHead.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { Button } from \"./Button\";\n\n/**\n * Section heading: a 17px bold title on the left, an optional action on the right.\n *\n * - Navigation in the corner uses `SectionLink` (accent text link). Non-navigation actions (change a goal, pick a\n *   source) use a secondary `Button` pill, so the shape tells \"go somewhere\" from \"act here\".\n * - The opaque surface below (`ui-group` / `Card`) is placed by the caller.\n */\nexport function SectionHead({\n  title,\n  id,\n  icon,\n  sub,\n  action,\n  as: Tag = \"h2\",\n  className = \"\",\n}: {\n  title: ReactNode;\n  /** Heading id (for `<section aria-labelledby>`). */\n  id?: string;\n  /** Icon left of the title. */\n  icon?: ReactNode;\n  /** Secondary text right of the title (fg-2). */\n  sub?: ReactNode;\n  /** Corner content (`SectionLink` or an action pill). */\n  action?: ReactNode;\n  as?: \"h2\" | \"h3\";\n  /** Vertical margins (`mt-6 mb-1` etc.). Spacing between sections is the caller's choice. */\n  className?: string;\n}) {\n  return (\n    <div className={`flex min-h-11 items-center justify-between gap-3 px-1 ${className}`}>\n      <Tag id={id} className=\"flex min-w-0 items-center gap-2 text-body-lg font-bold text-fg\">\n        {icon}\n        <span className=\"truncate\">{title}</span>\n        {sub && <span className=\"shrink-0 text-footnote font-normal text-fg-2\">{sub}</span>}\n      </Tag>\n      {action}\n    </div>\n  );\n}\n\n/** Navigation in a section corner (\"See all ›\"). Accent, 14px semibold, 44px hit area. */\nexport function SectionLink({ onClick, label, ariaLabel }: { onClick: () => void; label: ReactNode; ariaLabel?: string }) {\n  return (\n    <Button\n      variant=\"ghost\"\n      size=\"sm\"\n      onClick={onClick}\n      aria-label={ariaLabel}\n      className=\"min-h-11 shrink-0 rounded-full! px-3! text-footnote! font-semibold text-accent-text!\"\n    >\n      {label} <span aria-hidden>›</span>\n    </Button>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "alert",
+  "dependencies": [],
+  "registryDependencies": [
+    "@vitreo/glass-styles"
+  ],
+  "files": [
+    {
+      "path": "src/components/Alert.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\n\n/** overdue / broken use danger; off_track / stale use warning. */\nexport type AlertKind = \"overdue\" | \"off_track\" | \"stale\" | \"broken\";\n\nexport interface AlertProps {\n  kind: AlertKind;\n  message: string;\n  action?: ReactNode;\n  className?: string;\n}\n\nconst TONE: Record<AlertKind, { color: string; icon: string }> = {\n  overdue: { color: \"text-danger\", icon: \"⚠\" },\n  broken: { color: \"text-danger\", icon: \"⚠\" },\n  off_track: { color: \"text-warning\", icon: \"△\" },\n  stale: { color: \"text-warning\", icon: \"△\" },\n};\n\n/**\n * An inline anomaly notice. Meant for real anomalies only (overdue, drifting off target, data gone stale, something\n * broken), not for normal progress.\n */\nexport function Alert({ kind, message, action, className = \"\" }: AlertProps) {\n  const { color, icon } = TONE[kind];\n  return (\n    <div role=\"alert\" className={`flex items-center gap-2.5 rounded-control border border-separator-weak bg-surface-raised px-3.5 py-2.5 ${className}`}>\n      <span className={`text-body ${color}`} aria-hidden>\n        {icon}\n      </span>\n      <span className={`flex-1 text-body ${color}`}>{message}</span>\n      {action}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

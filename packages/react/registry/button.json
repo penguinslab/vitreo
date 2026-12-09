@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "title": "button",
+  "dependencies": [],
+  "registryDependencies": [
+    "@vitreo/glass-styles",
+    "@vitreo/glass-utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/Button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport type { ButtonHTMLAttributes, ReactNode, Ref } from \"react\";\nimport { FOCUS_RING } from \"./focus-ring\";\nimport { SEL_PRESSED } from \"./selected\";\n\n/** Button: `variant` sets the hierarchy, `size` the density. Colours are semantic tokens. */\nexport type ButtonVariant = \"primary\" | \"secondary\" | \"ghost\" | \"danger\" | \"chip\";\nexport type ButtonSize = \"sm\" | \"md\";\n\nexport interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: ButtonVariant;\n  size?: ButtonSize;\n  children: ReactNode;\n  /** React 19: `ref` is a regular prop, forwarded to <button>. */\n  ref?: Ref<HTMLButtonElement>;\n}\n\nconst VARIANT: Record<ButtonVariant, string> = {\n  primary: \"bg-info-strong text-on-fill hover:opacity-90\",\n  secondary: \"bg-fill text-fg hover:bg-fill-strong\",\n  ghost: \"bg-transparent text-fg-2 hover:bg-fill\",\n  danger: \"bg-danger-strong text-on-fill hover:opacity-90\",\n  // Filter / toggle chip. **Selection is stated with `aria-pressed`** (same state for sight and assistive tech).\n  // Selected = faint accent fill + accent ring + fg text (see lib/selected). A tint alone was ~1.29:1 and unreadable,\n  // so the ring, not the fill, carries the state.\n  chip: `bg-fill text-fg-2 hover:text-fg ${SEL_PRESSED} aria-pressed:hover:text-fg`,\n};\n\n/** Chips have a fixed pill shape; they ignore `size`. */\nconst CHIP_SHAPE = \"text-caption px-3 py-1 rounded-full gap-1\";\n\nconst SIZE: Record<ButtonSize, string> = {\n  sm: \"text-caption px-2.5 py-1.5 rounded-control-sm gap-1\",\n  md: \"text-body px-4 py-2 rounded-control gap-1.5\",\n};\n\n/**\n * The Button class list. Use it to make another pressable (e.g. `HoldButton` with `bare`) match Button,\n * instead of copying classes by hand.\n */\nexport function buttonClasses(variant: ButtonVariant = \"secondary\", size: ButtonSize = \"md\"): string {\n  return `inline-flex items-center justify-center font-medium transition-colors disabled:opacity-40 disabled:pointer-events-none ${FOCUS_RING} ${VARIANT[variant]} ${variant === \"chip\" ? CHIP_SHAPE : SIZE[size]}`;\n}\n\nexport function Button({ variant = \"secondary\", size = \"md\", className = \"\", children, ...rest }: ButtonProps) {\n  return (\n    <button className={`${buttonClasses(variant, size)} ${className}`} {...rest}>\n      {children}\n    </button>\n  );\n}\n"
+    }
+  ]
+}

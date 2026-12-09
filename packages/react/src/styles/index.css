@@ -1,0 +1,24 @@
+/*
+ * Standalone entry, compiled to dist/styles.css. Contains Tailwind's theme, preflight and only the utilities the
+ * components use, so consumers do not need Tailwind.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./theme.css";
+
+@source "../components";
+@source "../providers";
+@source "../lib";
+
+@layer base {
+  html {
+    overscroll-behavior: none;
+  }
+  body {
+    background: var(--color-surface);
+    color: var(--color-fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+}

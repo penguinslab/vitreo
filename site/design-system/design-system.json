@@ -1,0 +1,24 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-11T14:00:00Z"
+  },
+  "title": "Liquid Glass LP",
+  "namespace": "LiquidGlassLP",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Penguins Lab (@dory111111)",
+    "at": "2026-11-11T14:00:00Z",
+    "via": "Claude Code"
+  }
+}
