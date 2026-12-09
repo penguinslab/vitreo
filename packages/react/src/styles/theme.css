@@ -3,10 +3,10 @@
  *
  * Use this file when your app already runs Tailwind v4:
  *   @import "tailwindcss";
- *   @import "vitreo/react/theme.css";
- *   @source "../node_modules/vitreo/dist/react";
+ *   @import "@penguinslab/vitreo/react/theme.css";
+ *   @source "../node_modules/@penguinslab/vitreo/dist/react";
  *
- * Without Tailwind, import the precompiled "vitreo/react/styles.css" instead.
+ * Without Tailwind, import the precompiled "@penguinslab/vitreo/react/styles.css" instead.
  *
  * Theme switching: dark is the default; set data-theme="light" on <html> for light.
  * GlassProvider sets data-blur / data-wash / data-light / data-motion on <html>.

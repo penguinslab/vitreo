@@ -20,10 +20,10 @@
       "node"
     ],
     "paths": {
-      "vitreo/react": [
+      "@penguinslab/vitreo/react": [
         "./src/index.ts"
       ],
-      "vitreo/react/engine": [
+      "@penguinslab/vitreo/react/engine": [
         "./src/engine/index.ts"
       ]
     }

@@ -1,12 +1,12 @@
 /* Liquid Glass, explained — the page. The engine (stages, lenses, liquid field, loop, jelly, glass controls)
    comes from vitreo; what is here is this page's content: languages, artwork painted under the glass,
    the playground's physics, the kit's parts, the dock and the nav. */
-import 'vitreo/stage.css';
+import '@penguinslab/vitreo/stage.css';
 import './style.css';
 import {
   createStage, kick, onTick, setLightSource, invalidateStages, env, springStep, jellyTarget,
   attachJelly, attachPressSwell, attachGlassSlider, attachGlassSwitch, attachSegmented, attachSvgRefraction,
-} from 'vitreo';
+} from '@penguinslab/vitreo';
 import I18N from './i18n.json';
 
 const root = document.documentElement, $ = (id) => document.getElementById(id);

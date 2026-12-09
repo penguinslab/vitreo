@@ -1,6 +1,6 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import "vitreo/react/styles.css";
+import "@penguinslab/vitreo/react/styles.css";
 import "./playground.css";
 import {
   AiMark,
@@ -47,7 +47,7 @@ import {
   ToggleRow,
   useGlass,
   type TraceStep,
-} from "vitreo/react";
+} from "@penguinslab/vitreo/react";
 
 const params = new URLSearchParams(location.search);
 const OPEN = params.get("open");

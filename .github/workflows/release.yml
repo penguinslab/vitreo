@@ -1,0 +1,26 @@
+name: release
+# Publishes @penguinslab/vitreo to npm when a tag like v0.2.0 is pushed.
+# Uses npm Trusted Publishing (OIDC): no token is stored in the repository.
+# The package's settings on npmjs.com must list this repository and this workflow file as a trusted publisher.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm, registry-url: "https://registry.npmjs.org" }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm -r test
+      - name: Check the tag matches the package version
+        run: test "v$(node -p "require('./packages/core/package.json').version")" = "$GITHUB_REF_NAME"
+      - name: Publish
+        working-directory: packages/core
+        run: npm publish --access public --provenance

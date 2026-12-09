@@ -8,7 +8,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "vitreo": "workspace:*"
+    "@penguinslab/vitreo": "workspace:*"
   },
   "devDependencies": {
     "vite": "^7.1.0"

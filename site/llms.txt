@@ -17,5 +17,5 @@ The one rule: glass is a layer, never a ground. Put colour behind it (a backdrop
 
 ## Install
 
-- `pnpm add vitreo` (React: also `react react-dom motion`)
+- `pnpm add @penguinslab/vitreo` (React: also `react react-dom motion`)
 - Claude Code plugin: `/plugin marketplace add penguinslab/vitreo` then `/plugin install liquid-glass@vitreo`

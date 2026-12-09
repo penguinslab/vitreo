@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@12.8.1",
   "scripts": {
-    "build": "pnpm --filter @vitreo/react-src build && pnpm --filter vitreo build && pnpm --filter site build",
+    "build": "pnpm --filter @vitreo/react-src build && pnpm --filter @penguinslab/vitreo build && pnpm --filter site build",
     "test": "pnpm -r test",
     "dev": "pnpm --filter site dev"
   }
