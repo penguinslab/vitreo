@@ -1,0 +1,145 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vitreo — design system components</title>
+<style>body{margin:0;font:14px/1.6 system-ui,sans-serif;background:#f3f6f8;color:#14181b}main{max-width:1040px;margin:0 auto;padding:32px 20px}h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;margin:32px 0 8px}.card{background:#fff;border:1px solid #dfe4e8;border-radius:12px;margin:12px 0;overflow:hidden}.card header{display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid #dfe4e8;font-weight:600}.card header a{font-weight:400;color:#2563c9}iframe{display:block;width:100%;border:0}</style></head><body><main>
+<h1>vitreo — design system</h1><p>Every static component on one page. The rules are in <a href="README.md">README.md</a>, the values in <a href="tokens.json">tokens.json</a> (CSS: tokens.css and components/bundle.css).</p>
+<h2>Actions</h2>
+<section class="card"><header><span>Button</span><span><a href="components/Button/preview.html">preview</a> <a href="components/Button/README.md">README</a></span></header><iframe loading="lazy" style="height:110px" srcdoc="&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;preview&lt;/title&gt;
+&lt;style&gt;body{margin:0} .st{padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;min-height:100%} .half{display:grid;grid-template-columns:1fr 1fr}&lt;/style&gt;&lt;/head&gt;
+&lt;body class=&quot;lgp&quot;&gt;
+&lt;div class=&quot;half&quot;&gt;&lt;div class=&quot;st lg-backdrop&quot;&gt;&lt;a class=&quot;lg-btn&quot; href=&quot;#&quot;&gt;Get started&lt;/a&gt;&lt;a class=&quot;lg lg--clear lg-btn&quot; href=&quot;#&quot;&gt;How it works&lt;/a&gt;&lt;/div&gt;&lt;div class=&quot;st lg-backdrop&quot; data-theme=&quot;dark&quot;&gt;&lt;a class=&quot;lg-btn&quot; href=&quot;#&quot;&gt;Get started&lt;/a&gt;&lt;a class=&quot;lg lg--clear lg-btn&quot; href=&quot;#&quot;&gt;How it works&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section class="card"><header><span>IconButton</span><span><a href="components/IconButton/preview.html">preview</a> <a href="components/IconButton/README.md">README</a></span></header><iframe loading="lazy" style="height:110px" srcdoc="&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;preview&lt;/title&gt;
+&lt;style&gt;body{margin:0} .st{padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;min-height:100%} .half{display:grid;grid-template-columns:1fr 1fr}&lt;/style&gt;&lt;/head&gt;
+&lt;body class=&quot;lgp&quot;&gt;
+&lt;div class=&quot;half&quot;&gt;&lt;div class=&quot;st lg-backdrop&quot;&gt;&lt;button class=&quot;lg lg--clear lg-icon&quot; type=&quot;button&quot; aria-label=&quot;Next&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 10h12M11 5l5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button class=&quot;lg lg--clear lg-icon&quot; type=&quot;button&quot; aria-label=&quot;Add&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 3v10M3 8h10&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;st lg-backdrop&quot; data-theme=&quot;dark&quot;&gt;&lt;button class=&quot;lg lg--clear lg-icon&quot; type=&quot;button&quot; aria-label=&quot;Next&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 10h12M11 5l5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button class=&quot;lg lg--clear lg-icon&quot; type=&quot;button&quot; aria-label=&quot;Add&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 3v10M3 8h10&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<h2>Floating controls</h2>
+<section class="card"><header><span>Dock</span><span><a href="components/Dock/preview.html">preview</a> <a href="components/Dock/README.md">README</a></span></header><iframe loading="lazy" style="height:120px" srcdoc="&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;preview&lt;/title&gt;
+&lt;style&gt;body{margin:0} .st{padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;min-height:100%} .half{display:grid;grid-template-columns:1fr 1fr}&lt;/style&gt;&lt;/head&gt;
+&lt;body class=&quot;lgp&quot;&gt;
+&lt;div class=&quot;half&quot;&gt;&lt;div class=&quot;st lg-backdrop&quot;&gt;&lt;div class=&quot;lg lg--clear lg-dock&quot;&gt;&lt;span&gt;Features&lt;/span&gt;&lt;span class=&quot;lg-dock__dots&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i aria-current=&quot;true&quot;&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;st lg-backdrop&quot; data-theme=&quot;dark&quot;&gt;&lt;div class=&quot;lg lg--clear lg-dock&quot;&gt;&lt;span&gt;Features&lt;/span&gt;&lt;span class=&quot;lg-dock__dots&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i aria-current=&quot;true&quot;&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section class="card"><header><span>GlassNav</span><span><a href="components/GlassNav/preview.html">preview</a> <a href="components/GlassNav/README.md">README</a></span></header><iframe loading="lazy" style="height:120px" srcdoc="&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;preview&lt;/title&gt;
+&lt;style&gt;body{margin:0} .st{padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;min-height:100%} .half{display:grid;grid-template-columns:1fr 1fr}&lt;/style&gt;&lt;/head&gt;
+&lt;body class=&quot;lgp&quot;&gt;
+&lt;div class=&quot;half&quot;&gt;&lt;div class=&quot;st lg-backdrop&quot;&gt;&lt;nav class=&quot;lg lg--clear lg-nav&quot; aria-label=&quot;Main&quot;&gt;&lt;span class=&quot;lg-nav__mark&quot;&gt;brand&lt;/span&gt;&lt;a href=&quot;#&quot;&gt;Features&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Pricing&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;FAQ&lt;/a&gt;&lt;a class=&quot;lg-btn&quot; href=&quot;#&quot; style=&quot;min-height:40px&quot;&gt;Get started&lt;/a&gt;&lt;/nav&gt;&lt;/div&gt;&lt;div class=&quot;st lg-backdrop&quot; data-theme=&quot;dark&quot;&gt;&lt;nav class=&quot;lg lg--clear lg-nav&quot; aria-label=&quot;Main&quot;&gt;&lt;span class=&quot;lg-nav__mark&quot;&gt;brand&lt;/span&gt;&lt;a href=&quot;#&quot;&gt;Features&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Pricing&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;FAQ&lt;/a&gt;&lt;a class=&quot;lg-btn&quot; href=&quot;#&quot; style=&quot;min-height:40px&quot;&gt;Get started&lt;/a&gt;&lt;/nav&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<h2>Foundation</h2>
+<section class="card"><header><span>Backdrop</span><span><a href="components/Backdrop/preview.html">preview</a> <a href="components/Backdrop/README.md">README</a></span></header><iframe loading="lazy" style="height:200px" srcdoc="&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;preview&lt;/title&gt;
+&lt;style&gt;body{margin:0} .st{padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;min-height:100%} .half{display:grid;grid-template-columns:1fr 1fr}&lt;/style&gt;&lt;/head&gt;
+&lt;body class=&quot;lgp&quot;&gt;
+&lt;div class=&quot;half&quot;&gt;&lt;div class=&quot;lg-backdrop&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;&lt;div class=&quot;lg-backdrop&quot; data-theme=&quot;dark&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<h2>Cover</h2>
+<section class="card"><header><span>Cover</span><span><a href="components/Cover/preview.html">preview</a></span></header><iframe loading="lazy" style="height:300px" srcdoc="&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Cover&lt;/title&gt;
+&lt;style&gt;
+  body { margin: 0; }
+  .cv { position: relative; width: 960px; height: 300px; background: var(--ground); overflow: hidden; }
+  .cv svg { position: absolute; inset: 0; }
+  .sky { fill: var(--backdrop-sky); } .rose { fill: var(--backdrop-rose); } .sun { fill: var(--backdrop-sun); } .mint { fill: var(--backdrop-mint); } .ink { fill: var(--solid); }
+  .pill { position: absolute; left: 520px; top: 122px; width: 300px; height: 56px; border-radius: var(--radius-pill); background: var(--glass-clear-fill); -webkit-backdrop-filter: blur(2px) saturate(110%); backdrop-filter: blur(var(--blur-clear)) saturate(var(--sat-clear)); box-shadow: var(--glass-float), inset 0 1px 0 var(--glass-rim-hi), inset 0 -1px 0 var(--glass-rim-lo); }
+  .cv-text { position: absolute; left: 48px; bottom: 44px; max-width: 440px; }
+  .cv-name { margin: 0; font: 500 64px/.95 var(--font-display); letter-spacing: -.045em; color: var(--text); }
+  .cv-tag { margin: 14px 0 0; font: 400 14px/1.5 var(--font-jp); color: var(--text-muted); }
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;cv&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 960 300&quot; width=&quot;960&quot; height=&quot;300&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;!-- blocks: backdrop-sky 200x220, backdrop-rose 168x168 disc, backdrop-sun 120x220, solid 72x72 (radius-card 28 / radius-pill)
+         arrangement: staggered slabs right of x=480 with one Clear glass pill laid across all of them, the system&#x27;s one rule (glass floats over colour)
+         pattern: pills and discs from radius-pill, because every control in the system is a pill
+         steps: slab gap 16 (space-4), top inset 40, radii radius-card 28 and half-height --&gt;
+    &lt;rect class=&quot;sky&quot; x=&quot;496&quot; y=&quot;40&quot; width=&quot;200&quot; height=&quot;220&quot; rx=&quot;28&quot;/&gt;
+    &lt;circle class=&quot;rose&quot; cx=&quot;796&quot; cy=&quot;124&quot; r=&quot;84&quot;/&gt;
+    &lt;rect class=&quot;sun&quot; x=&quot;712&quot; y=&quot;224&quot; width=&quot;200&quot; height=&quot;36&quot; rx=&quot;18&quot;/&gt;
+    &lt;rect class=&quot;mint&quot; x=&quot;896&quot; y=&quot;40&quot; width=&quot;64&quot; height=&quot;168&quot; rx=&quot;28&quot;/&gt;
+    &lt;rect class=&quot;ink&quot; x=&quot;496&quot; y=&quot;276&quot; width=&quot;200&quot; height=&quot;24&quot; rx=&quot;12&quot;/&gt;
+  &lt;/svg&gt;
+  &lt;div class=&quot;pill&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;cv-text&quot;&gt;
+    &lt;p class=&quot;cv-name&quot;&gt;Liquid Glass LP&lt;/p&gt;
+    &lt;p class=&quot;cv-tag&quot;&gt;ガラスは層。色は背景に、文字は地に、操作だけを浮かせる。&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<h2>Surfaces</h2>
+<section class="card"><header><span>GlassCard</span><span><a href="components/GlassCard/preview.html">preview</a> <a href="components/GlassCard/README.md">README</a></span></header><iframe loading="lazy" style="height:300px" srcdoc="&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;preview&lt;/title&gt;
+&lt;style&gt;body{margin:0} .st{padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;min-height:100%} .half{display:grid;grid-template-columns:1fr 1fr}&lt;/style&gt;&lt;/head&gt;
+&lt;body class=&quot;lgp&quot;&gt;
+&lt;div class=&quot;half&quot;&gt;&lt;div class=&quot;st lg-backdrop&quot;&gt;&lt;article class=&quot;lg lg-card&quot; style=&quot;width:260px&quot;&gt;&lt;h3&gt;Inbox, under control&lt;/h3&gt;&lt;p&gt;Find the important. Draft the follow-up.&lt;/p&gt;&lt;div class=&quot;lg-chip&quot;&gt;Project update&lt;/div&gt;&lt;div class=&quot;lg-chip&quot;&gt;This week&amp;rsquo;s plan&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;&lt;div class=&quot;st lg-backdrop&quot; data-theme=&quot;dark&quot;&gt;&lt;article class=&quot;lg lg-card&quot; style=&quot;width:260px&quot;&gt;&lt;h3&gt;Inbox, under control&lt;/h3&gt;&lt;p&gt;Find the important. Draft the follow-up.&lt;/p&gt;&lt;div class=&quot;lg-chip&quot;&gt;Project update&lt;/div&gt;&lt;div class=&quot;lg-chip&quot;&gt;This week&amp;rsquo;s plan&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section class="card"><header><span>GlassChip</span><span><a href="components/GlassChip/preview.html">preview</a> <a href="components/GlassChip/README.md">README</a></span></header><iframe loading="lazy" style="height:110px" srcdoc="&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;preview&lt;/title&gt;
+&lt;style&gt;body{margin:0} .st{padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;min-height:100%} .half{display:grid;grid-template-columns:1fr 1fr}&lt;/style&gt;&lt;/head&gt;
+&lt;body class=&quot;lgp&quot;&gt;
+&lt;div class=&quot;half&quot;&gt;&lt;div class=&quot;st lg-backdrop&quot;&gt;&lt;div class=&quot;lg lg-card&quot; style=&quot;min-height:0;width:260px&quot;&gt;&lt;div class=&quot;lg-chip&quot;&gt;New request received&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;lg lg--clear&quot; style=&quot;padding:8px 14px;font:500 12px/1.4 ui-monospace,monospace;letter-spacing:.08em&quot;&gt;YOUR WORKDAY, LIGHTER&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;st lg-backdrop&quot; data-theme=&quot;dark&quot;&gt;&lt;div class=&quot;lg lg-card&quot; style=&quot;min-height:0;width:260px&quot;&gt;&lt;div class=&quot;lg-chip&quot;&gt;New request received&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;lg lg--clear&quot; style=&quot;padding:8px 14px;font:500 12px/1.4 ui-monospace,monospace;letter-spacing:.08em&quot;&gt;YOUR WORKDAY, LIGHTER&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section class="card"><header><span>PricingCard</span><span><a href="components/PricingCard/preview.html">preview</a> <a href="components/PricingCard/README.md">README</a></span></header><iframe loading="lazy" style="height:300px" srcdoc="&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;preview&lt;/title&gt;
+&lt;style&gt;body{margin:0} .st{padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;min-height:100%} .half{display:grid;grid-template-columns:1fr 1fr}&lt;/style&gt;&lt;/head&gt;
+&lt;body class=&quot;lgp&quot;&gt;
+&lt;div class=&quot;st lg-backdrop&quot; style=&quot;align-items:stretch&quot;&gt;&lt;div class=&quot;lg-price&quot; style=&quot;width:200px&quot;&gt;&lt;small&gt;For individuals&lt;/small&gt;&lt;h3&gt;Starter&lt;/h3&gt;&lt;b&gt;$0&lt;/b&gt;&lt;p&gt;50 tasks each month&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;lg lg-price&quot; style=&quot;width:200px&quot;&gt;&lt;small&gt;Most popular&lt;/small&gt;&lt;h3&gt;Team&lt;/h3&gt;&lt;b&gt;$24&lt;/b&gt;&lt;p&gt;Unlimited everyday tasks&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section class="card"><header><span>StatTile</span><span><a href="components/StatTile/preview.html">preview</a> <a href="components/StatTile/README.md">README</a></span></header><iframe loading="lazy" style="height:190px" srcdoc="&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;preview&lt;/title&gt;
+&lt;style&gt;body{margin:0} .st{padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;min-height:100%} .half{display:grid;grid-template-columns:1fr 1fr}&lt;/style&gt;&lt;/head&gt;
+&lt;body class=&quot;lgp&quot;&gt;
+&lt;div class=&quot;st&quot;&gt;&lt;div class=&quot;lg-stat&quot; style=&quot;width:240px&quot;&gt;&lt;b&gt;68%&lt;/b&gt;&lt;span&gt;less repetitive work&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lg-stat&quot; style=&quot;width:240px&quot;&gt;&lt;b&gt;2&amp;times;&lt;/b&gt;&lt;span&gt;more room to focus&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<h2>Text</h2>
+<section class="card"><header><span>Eyebrow</span><span><a href="components/Eyebrow/preview.html">preview</a> <a href="components/Eyebrow/README.md">README</a></span></header><iframe loading="lazy" style="height:70px" srcdoc="&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;preview&lt;/title&gt;
+&lt;style&gt;body{margin:0} .st{padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;min-height:100%} .half{display:grid;grid-template-columns:1fr 1fr}&lt;/style&gt;&lt;/head&gt;
+&lt;body class=&quot;lgp&quot;&gt;
+&lt;div class=&quot;st&quot;&gt;&lt;p class=&quot;lg-eyebrow&quot;&gt;&lt;b&gt;02&lt;/b&gt; / From setup to sign-off&lt;/p&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+<section class="card"><header><span>FaqRow</span><span><a href="components/FaqRow/preview.html">preview</a> <a href="components/FaqRow/README.md">README</a></span></header><iframe loading="lazy" style="height:150px" srcdoc="&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;components/bundle.css&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;preview&lt;/title&gt;
+&lt;style&gt;body{margin:0} .st{padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;min-height:100%} .half{display:grid;grid-template-columns:1fr 1fr}&lt;/style&gt;&lt;/head&gt;
+&lt;body class=&quot;lgp&quot;&gt;
+&lt;div class=&quot;st&quot; style=&quot;background:var(--ground-sunken);flex-direction:column;align-items:stretch&quot;&gt;&lt;button class=&quot;lg-faq&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot;&gt;Will I stay in control?&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 3v10M3 8h10&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button class=&quot;lg-faq&quot; type=&quot;button&quot; aria-expanded=&quot;true&quot;&gt;Can I try it before I pay?&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 3v10M3 8h10&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+</main></body></html>

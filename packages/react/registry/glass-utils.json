@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glass-utils",
+  "type": "registry:ui",
+  "title": "glass-utils",
+  "dependencies": [],
+  "registryDependencies": [
+    "@vitreo/glass-styles"
+  ],
+  "files": [
+    {
+      "path": "src/lib/focus-ring.ts",
+      "type": "registry:ui",
+      "content": "/**\n * Keyboard focus ring shared by all components.\n *\n * Two rules (Tailwind v4):\n * 1. **Include `focus-visible:outline-solid`.** v4's `outline-2` only reads the line style from `--tw-outline-style`;\n *    an unconditional `outline-none` on the same element sets it to `none` and the ring is never drawn.\n * 2. **Set the colour unconditionally** (`outline-fg`, no `focus-visible:` prefix). A conditional colour starts from\n *    the text colour and `transition-colors` animates text colour to ring colour. While the style is `none`, the\n *    colour is invisible anyway.\n *\n * `outline-fg` is 21:1 in dark and the ink colour in light, so WCAG 1.4.11 (3:1 for UI parts) is met trivially.\n */\nexport const FOCUS_RING =\n  \"focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 outline-fg\";\n"
+    },
+    {
+      "path": "src/lib/offscreen.ts",
+      "type": "registry:ui",
+      "content": "import type { CSSProperties } from \"react\";\n\n/**\n * Skip rendering off-screen rows (`content-visibility: auto`). Put it on **each row** of a long list.\n *\n * Why: the refraction stage (`GlassStage`, HTML-in-Canvas) re-renders the whole content into a texture whenever it\n * changes, and the cost of one upload grows **with the number of rendered rows**. Lists that keep growing as you\n * scroll get slower and slower without this (measured: 1800 rows, 100ms per frame, 55ms with this).\n *\n * - `rowPx` is a placeholder height close to the real row. `auto` remembers each row's real size, so scroll does not jump\n * - Attach it to the direct children of the list (`ui-group`). Separators are the row's `::before`, inside its box\n */\nexport function offscreenRow(rowPx: number): CSSProperties {\n  return { contentVisibility: \"auto\", containIntrinsicSize: `auto ${rowPx}px` };\n}\n"
+    },
+    {
+      "path": "src/lib/selected.ts",
+      "type": "registry:ui",
+      "content": "/**\n * The look of a selected chip, tile or row. **The only place selection styling is written.**\n *\n * Do not show selection with a solid black/white fill. Use a faint accent fill (`bg-accent-tint`) + an inset 1.5px\n * accent ring + bold `fg` text. The text stays `fg` (accent text drops below 4.5:1 on overlay surfaces).\n *\n * The ring is `ring-[1.5px] ring-inset ring-accent-text`. A ring lives in `--tw-ring-shadow`, so it does not wipe\n * an element's own `shadow-*`.\n *\n * Measured (WCAG 1.4.11 asks about ring vs inner fill; alpha composited; fill = accent 14% light / 10% dark):\n * - light: card #FFF 5.05:1 / sidebar #F6F6F9 4.71:1 / ground #F2F2F7 4.57:1 / fill track #D4D4D6 3.53:1\n * - dark: card #212123 5.46:1 / fill #373739 4.09:1 / overlay #3A3A3C 3.92:1\n *\n * When used in a ternary, pass the same boolean to `aria-pressed` or `aria-current`.\n * **Do not combine with a ring-based focus style** (`focus-visible:ring-*`): they fight over the same ring.\n * Focus is drawn with `FOCUS_RING` (outline).\n */\nexport const SEL_ON = \"bg-accent-tint ring-[1.5px] ring-inset ring-accent-text text-fg font-semibold\";\n/** Unselected chip: plain fill. */\nexport const SEL_OFF = \"bg-fill text-fg-2 hover:text-fg\";\n/** For rows and tiles that state selection with `aria-pressed`. No ternary needed. */\nexport const SEL_PRESSED =\n  \"aria-pressed:bg-accent-tint aria-pressed:ring-[1.5px] aria-pressed:ring-inset aria-pressed:ring-accent-text aria-pressed:text-fg aria-pressed:font-semibold\";\n/** Same look for rows that are open (`aria-expanded`). */\nexport const SEL_EXPANDED =\n  \"aria-expanded:bg-accent-tint aria-expanded:ring-[1.5px] aria-expanded:ring-inset aria-expanded:ring-accent-text aria-expanded:text-fg aria-expanded:font-semibold\";\n/** For non-chip `Button` variants with `aria-pressed`; `!` beats the variant's own fill and hover. */\nexport const SEL_PRESSED_FORCE =\n  \"aria-pressed:bg-accent-tint! aria-pressed:ring-[1.5px] aria-pressed:ring-inset aria-pressed:ring-accent-text aria-pressed:text-fg! aria-pressed:hover:text-fg! aria-pressed:font-semibold\";\n"
+    }
+  ]
+}

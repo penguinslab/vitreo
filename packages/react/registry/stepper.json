@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper",
+  "type": "registry:ui",
+  "title": "stepper",
+  "dependencies": [],
+  "registryDependencies": [
+    "@vitreo/button",
+    "@vitreo/glass-styles"
+  ],
+  "files": [
+    {
+      "path": "src/components/Stepper.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\n/**\n * Prev / next navigation (days, periods, months, weeks). Decides in one place how the end is handled, the accessible\n * names, where \"back to now\" sits, and where focus goes when the pressed button disappears.\n */\n\nimport { useRef, type ReactNode } from \"react\";\nimport { Button } from \"./Button\";\n\nconst STEP = \"w-8 h-8 !px-0 !rounded-full text-body\";\n\nexport type StepperReset = {\n  label: string;\n  onClick: () => void;\n  /** Already at the reference point (today, latest). Pressing would do nothing, so it hides but keeps its space. */\n  hidden: boolean;\n};\n\nexport function Stepper({\n  label,\n  onPrev,\n  onNext,\n  atEnd = false,\n  prevLabel,\n  nextLabel,\n  reset,\n  className = \"\",\n}: {\n  /** The centre: text, or a button that opens a picker. */\n  label: ReactNode;\n  onPrev: () => void;\n  onNext: () => void;\n  /**\n   * At the newest end (cannot go further). The › is **hidden, not dimmed, keeping its space**: do not convey\n   * \"cannot press\" with lightness alone (WCAG 1.4.1).\n   */\n  atEnd?: boolean;\n  /** Accessible names matching the unit (\"Previous day\" / \"Next day\", \"Previous month\" / \"Next month\"). */\n  prevLabel: string;\n  nextLabel: string;\n  /**\n   * Return to the reference point. Omit when there is none (takes no space). When given, its space stays reserved\n   * even while hidden, so the ‹ does not move under repeated taps.\n   */\n  reset?: StepperReset;\n  className?: string;\n}) {\n  const prevRef = useRef<HTMLButtonElement>(null);\n  /**\n   * If the pressed button disappears because of the press (› at the end, reset at the reference), focus would drop\n   * to the body. Move it to ‹ after the next render.\n   */\n  const keepFocus = () =>\n    requestAnimationFrame(() => {\n      const a = document.activeElement;\n      if (!a || a === document.body || (a instanceof HTMLElement && a.dataset.stepperHidden === \"true\")) {\n        prevRef.current?.focus();\n      }\n    });\n\n  return (\n    <div className={`flex items-center gap-1 ${className}`}>\n      <Button ref={prevRef} variant=\"ghost\" size=\"sm\" className={STEP} onClick={onPrev} aria-label={prevLabel}>\n        ‹\n      </Button>\n      {/* No wrapping (narrow screens would split a date over two lines). */}\n      <div className=\"min-w-0 px-1 whitespace-nowrap text-footnote font-semibold text-fg font-data\">{label}</div>\n      <Button\n        variant=\"ghost\"\n        size=\"sm\"\n        className={`${STEP} ${atEnd ? \"invisible\" : \"\"}`}\n        onClick={() => {\n          onNext();\n          keepFocus();\n        }}\n        disabled={atEnd}\n        aria-hidden={atEnd || undefined}\n        data-stepper-hidden={atEnd ? \"true\" : undefined}\n        aria-label={nextLabel}\n      >\n        ›\n      </Button>\n      {reset && (\n        <Button\n          variant=\"ghost\"\n          size=\"sm\"\n          className={`ml-1 ${reset.hidden ? \"invisible\" : \"\"}`}\n          onClick={() => {\n            reset.onClick();\n            keepFocus();\n          }}\n          disabled={reset.hidden}\n          aria-hidden={reset.hidden || undefined}\n          data-stepper-hidden={reset.hidden ? \"true\" : undefined}\n        >\n          {reset.label}\n        </Button>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

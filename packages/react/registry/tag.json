@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag",
+  "type": "registry:ui",
+  "title": "tag",
+  "dependencies": [],
+  "registryDependencies": [
+    "@vitreo/glass-styles"
+  ],
+  "files": [
+    {
+      "path": "src/components/Tag.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\n\n/** neutral: a normal tag. ai: marks AI-derived values. accent: tinted with the accent colour. */\nexport type TagTone = \"neutral\" | \"ai\" | \"accent\";\n\nexport interface TagProps {\n  children: ReactNode;\n  tone?: TagTone;\n  className?: string;\n}\n\n// Never put same-hue text on its own tint: it fails contrast (e.g. aimark on a 15% aimark tint is ~3.9:1).\n// `ai` uses the dedicated `-on-tint` token. `accent` keeps the text at fg and shows the colour only in the tint,\n// which also avoids conveying meaning by hue alone (WCAG 1.4.1).\nconst TONE: Record<TagTone, string> = {\n  neutral: \"bg-fill text-fg-2\",\n  ai: \"bg-aimark/15 text-aimark-on-tint\",\n  accent: \"bg-accent/15 text-fg\",\n};\n\n/** Classification chip. */\nexport function Tag({ children, tone = \"neutral\", className = \"\" }: TagProps) {\n  return (\n    <span className={`inline-flex items-center gap-1 rounded-chip px-2.5 py-1 text-caption ${TONE[tone]} ${className}`}>\n      {children}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

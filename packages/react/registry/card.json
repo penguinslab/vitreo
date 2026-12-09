@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:ui",
+  "title": "card",
+  "dependencies": [],
+  "registryDependencies": [
+    "@vitreo/glass-styles"
+  ],
+  "files": [
+    {
+      "path": "src/components/Card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { HTMLAttributes, ReactNode } from \"react\";\n\n/** raised: a normal card. overlay: one level up (a card inside a sheet). */\nexport type CardElevation = \"raised\" | \"overlay\";\n\nexport interface CardProps extends HTMLAttributes<HTMLDivElement> {\n  elevation?: CardElevation;\n  /** Pressable card (adds hover/active feedback). */\n  interactive?: boolean;\n  children: ReactNode;\n}\n\nconst BG: Record<CardElevation, string> = {\n  raised: \"bg-surface-raised\",\n  overlay: \"bg-surface-overlay\",\n};\n\n/** Surface container. The material (shadow vs. border) lives in one utility, `card-material`, so it can be swapped globally. */\nexport function Card({ elevation = \"raised\", interactive = false, className = \"\", children, ...rest }: CardProps) {\n  return (\n    <div\n      className={`rounded-card card-material ${BG[elevation]} ${\n        interactive\n          ? \"cursor-pointer transition-[background,box-shadow] duration-base ease-standard hover:bg-surface-elevated hover:card-material-hover\"\n          : \"\"\n      } ${className}`}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "type": "registry:ui",
+  "title": "empty-state",
+  "dependencies": [],
+  "registryDependencies": [
+    "@vitreo/glass-styles"
+  ],
+  "files": [
+    {
+      "path": "src/components/EmptyState.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\n\nexport interface EmptyStateProps {\n  /** One emoji or icon. */\n  icon?: ReactNode;\n  /** A short label, not an explanation. */\n  label: string;\n  /** At most one call to action. */\n  action?: ReactNode;\n  className?: string;\n}\n\n/** Empty state: one symbol, one short label, optionally one action. */\nexport function EmptyState({ icon, label, action, className = \"\" }: EmptyStateProps) {\n  return (\n    <div className={`flex flex-col items-center justify-center h-48 gap-2 ${className}`}>\n      {icon && <div className=\"text-hero\">{icon}</div>}\n      {/* fg-2, not fg-3: this is the only text and must pass 4.5:1. */}\n      <p className=\"text-body text-fg-2\">{label}</p>\n      {action}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

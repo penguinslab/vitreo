@@ -1,0 +1,531 @@
+/*
+ * vitreo theme (Tailwind CSS v4 source).
+ *
+ * Use this file when your app already runs Tailwind v4:
+ *   @import "tailwindcss";
+ *   @import "vitreo/react/theme.css";
+ *   @source "../node_modules/vitreo/react/dist";
+ *
+ * Without Tailwind, import the precompiled "vitreo/react/styles.css" instead.
+ *
+ * Theme switching: dark is the default; set data-theme="light" on <html> for light.
+ * GlassProvider sets data-blur / data-wash / data-light / data-motion on <html>.
+ *
+ * Custom classes live in @layer components or @utility (never unlayered), so they do not
+ * override Tailwind utilities or kill their md:/sm: variants.
+ */
+
+@theme static {
+  --gk-gray-0: oklch(0% 0 0);
+  --gk-gray-1: oklch(20.1% 0.004 286);
+  --gk-gray-2: oklch(25.0% 0.004 286);
+  --gk-gray-3: oklch(30.0% 0.004 286);
+  --gk-gray-4: oklch(34.9% 0.003 286);
+  --gk-white-a100: oklch(100% 0 0);
+  --gk-white-a62: oklch(100% 0 0 / 0.62);
+  --gk-white-a54: oklch(100% 0 0 / 0.54);
+  --gk-white-a34: oklch(100% 0 0 / 0.34);
+  --gk-white-a20: oklch(100% 0 0 / 0.20);
+  --gk-white-a18: oklch(100% 0 0 / 0.18);
+  --gk-white-a10: oklch(100% 0 0 / 0.10);
+  --gk-red: oklch(66.3% 0.224 28.3);
+  --gk-green: oklch(75.6% 0.208 147.0);
+  --gk-orange: oklch(78.2% 0.171 67.2);
+  --gk-blue: oklch(62.4% 0.206 255.5);
+  --gk-purple: oklch(65.6% 0.227 312.4);
+  --gk-pink: oklch(65.8% 0.232 16.0);
+  --gk-teal: oklch(77.1% 0.118 212.0);
+  --gk-indigo: oklch(55.6% 0.203 278.1);
+  --gk-mint: oklch(85.1% 0.115 192.4);
+  --color-surface: var(--gk-gray-0);
+  --color-surface-sidebar: var(--gk-gray-1);
+  --color-surface-raised: var(--gk-gray-2);
+  --color-surface-elevated: var(--gk-gray-3);
+  --color-surface-overlay: var(--gk-gray-4);
+  --color-surface-solid: var(--gk-gray-2);
+  --color-surface-solid-overlay: var(--gk-gray-4);
+  --color-fg: var(--gk-white-a100);
+  --color-fg-2: var(--gk-white-a62);
+  --color-fg-3: var(--gk-white-a54);
+  --color-fg-muted: var(--gk-white-a20);
+  --color-separator: var(--gk-white-a18);
+  --color-separator-weak: var(--gk-white-a10);
+  --color-tick: var(--gk-white-a34);
+  --color-fill: var(--gk-white-a10);
+  --color-fill-strong: var(--gk-white-a18);
+  --color-selected: var(--gk-white-a62);
+  --color-selected-fg: var(--gk-gray-0);
+  --color-danger: var(--gk-red);
+  --color-success: var(--gk-green);
+  --color-warning: var(--gk-orange);
+  --color-info: oklch(63.5% 0.206 255.5);
+  --color-danger-on-tint: oklch(74% 0.17 28.3);
+  --color-danger-strong: oklch(54% 0.224 28.3);
+  --color-info-on-tint: oklch(74% 0.16 255.5);
+  --color-info-strong: oklch(54% 0.206 255.5);
+  --color-aimark: oklch(65.6% 0.12 312);
+  --color-aimark-on-tint: oklch(78% 0.10 312);
+  --color-aimark-strong: oklch(54% 0.12 312);
+  --gk-light-0: oklch(96.3% 0.007 286.3);
+  --gk-light-1: oklch(97.4% 0.004 286.3);
+  --gk-light-2: oklch(100% 0 0);
+  --gk-light-3: oklch(100% 0 0);
+  --gk-light-4: oklch(100% 0 0);
+  --color-ink: var(--gk-white-a100);
+  --color-ink-90: oklch(100% 0 0 / 0.90);
+  --color-ink-85: oklch(100% 0 0 / 0.85);
+  --color-ink-80: oklch(100% 0 0 / 0.80);
+  --color-ink-75: oklch(100% 0 0 / 0.75);
+  --color-ink-70: oklch(100% 0 0 / 0.70);
+  --color-ink-65: oklch(100% 0 0 / 0.65);
+  --color-ink-60: oklch(100% 0 0 / 0.60);
+  --color-ink-55: oklch(100% 0 0 / 0.55);
+  --color-ink-50: oklch(100% 0 0 / 0.50);
+  --color-ink-45: oklch(100% 0 0 / 0.45);
+  --color-ink-40: oklch(100% 0 0 / 0.40);
+  --color-ink-35: oklch(100% 0 0 / 0.35);
+  --color-ink-30: oklch(100% 0 0 / 0.30);
+  --color-ink-25: oklch(100% 0 0 / 0.25);
+  --color-wash: var(--gk-white-a100);
+  --color-accent: oklch(63.21% 0.2018 254.09);
+  --color-accent-fg: var(--gk-gray-0);
+  --color-accent-text: oklch(70.47% 0.1587 252.35);
+  --color-accent-tint: color-mix(in oklch, var(--color-accent) 10%, transparent);
+  --color-on-fill: oklch(100% 0 0);
+  --color-scrim: oklch(0% 0 0);
+  --color-sunken: oklch(0% 0 0 / 0.25);
+  --color-elevation: oklch(0% 0 0 / 0.40);
+  --shadow-card: inset 0 0.5px 0 oklch(100% 0 0 / 0.06), 0 1px 2px oklch(0% 0 0 / 0.3);
+  --shadow-card-hover: inset 0 0.5px 0 oklch(100% 0 0 / 0.08), 0 4px 16px oklch(0% 0 0 / 0.4);
+  --gk-ease-standard: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --gk-ease-spring: cubic-bezier(0.34, 1.7, 0.5, 1);
+  --gk-dur-fast: 0.18s;
+  --gk-dur-base: 0.24s;
+  --ease-standard: var(--gk-ease-standard);
+  --ease-spring: var(--gk-ease-spring);
+  --text-micro: 12px;
+  --text-micro--line-height: 1.3333;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.3846;
+  --text-footnote: 14px;
+  --text-footnote--line-height: 1.4286;
+  --text-body: 15px;
+  --text-body--line-height: 1.4667;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 1.4118;
+  --text-heading: 20px;
+  --text-heading--line-height: 1.4;
+  --text-title: 22px;
+  --text-title--line-height: 1.3636;
+  --text-display: 26px;
+  --text-display--line-height: 1.3077;
+  --text-hero: 32px;
+  --text-hero--line-height: 1.1875;
+  --gk-radius-1: 6px;
+  --gk-radius-2: 8px;
+  --gk-radius-3: 10px;
+  --gk-radius-4: 14px;
+  --gk-radius-5: 20px;
+  --radius-control: var(--gk-radius-3);
+  --radius-control-sm: var(--gk-radius-2);
+  --radius-card: var(--gk-radius-4);
+  --radius-sheet: var(--gk-radius-5);
+  --radius-chip: 9999px;
+  --radius-float: 32px;
+  --radius-pop: 22px;
+  --card-shadow: 0 0 #0000;
+  --card-rim: 0 0 #0000;
+  --card-shadow-hover: 0 0 0 0.5px var(--color-separator);
+  --font-data: inherit;
+}
+
+/* Card material: one place decides shadow vs. border. */
+@utility card-material {
+  box-shadow: var(--card-rim), var(--card-shadow);
+}
+@utility card-material-hover {
+  box-shadow: var(--card-rim), var(--card-shadow-hover);
+}
+/* Numbers always use tabular figures. */
+@utility font-data {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+@utility duration-fast {
+  transition-duration: var(--gk-dur-fast);
+}
+@utility duration-base {
+  transition-duration: var(--gk-dur-base);
+}
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Keyframes animate `transform`, not the individual `scale` property, so they never fight active:scale-*. */
+@keyframes gk-fab-in {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes gk-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@utility animate-fab-in {
+  animation: gk-fab-in var(--gk-dur-base) var(--ease-standard) backwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: gk-fade-in var(--gk-dur-fast) var(--ease-standard) backwards;
+  }
+}
+/* Loading → content: only opacity moves (moving position would make lists jump). */
+@utility animate-fade-in {
+  animation: gk-fade-in var(--gk-dur-base) var(--ease-standard) backwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+/* A drop that lands and spreads (toasts). Uses individual translate/scale so it composes with inline transforms. */
+@keyframes gk-glass-drop {
+  0% { opacity: 0; translate: 0 18px; scale: 0.5 0.5; }
+  55% { opacity: 1; translate: 0 -3px; scale: 1.04 0.96; }
+  80% { translate: 0 0; scale: 0.99 1.01; }
+  100% { translate: 0 0; scale: 1 1; }
+}
+@utility animate-glass-drop {
+  animation: gk-glass-drop 0.46s cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: gk-fade-in var(--gk-dur-base) var(--ease-standard) backwards;
+  }
+}
+
+/* Tell the UA which scheme is active (native pickers, scrollbars, autofill). */
+:root { color-scheme: dark; }
+
+/*
+ * Light theme. Unlayered declarations beat everything in @layer theme, so a plain selector is enough.
+ * Values keep the dark theme's contrast ratios on light grounds; accents keep hue/chroma and move only L.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-surface: var(--gk-light-0);
+  --color-surface-sidebar: var(--gk-light-1);
+  --color-surface-raised: var(--gk-light-2);
+  --color-surface-elevated: var(--gk-light-3);
+  --color-surface-overlay: var(--gk-light-4);
+  --color-surface-solid: var(--gk-light-2);
+  --color-surface-solid-overlay: var(--gk-light-4);
+  --color-ink: oklch(14% 0.004 286);
+  --color-ink-90: oklch(0% 0 0 / 0.811);
+  --color-ink-85: oklch(0% 0 0 / 0.784);
+  --color-ink-80: oklch(0% 0 0 / 0.756);
+  --color-ink-75: oklch(0% 0 0 / 0.728);
+  --color-ink-70: oklch(0% 0 0 / 0.699);
+  --color-ink-65: oklch(0% 0 0 / 0.669);
+  --color-ink-60: oklch(0% 0 0 / 0.636);
+  --color-ink-55: oklch(0% 0 0 / 0.602);
+  --color-ink-50: oklch(0% 0 0 / 0.565);
+  --color-ink-45: oklch(0% 0 0 / 0.525);
+  --color-ink-40: oklch(0% 0 0 / 0.482);
+  --color-ink-35: oklch(0% 0 0 / 0.439);
+  --color-ink-30: oklch(0% 0 0 / 0.387);
+  --color-ink-25: oklch(0% 0 0 / 0.330);
+  --color-wash: oklch(0% 0 0);
+  --color-accent: oklch(63.21% 0.2018 254.09);
+  --color-accent-fg: oklch(0% 0 0);
+  --color-accent-text: oklch(47.39% 0.1744 257.87);
+  --color-accent-tint: color-mix(in oklch, var(--color-accent) 14%, transparent);
+  --color-sunken: oklch(0% 0 0 / 0.05);
+  --color-elevation: oklch(0% 0 0 / 0.12);
+  --color-fg: var(--color-ink);
+  --color-fg-2: oklch(0% 0 0 / 0.649);
+  --color-fg-3: oklch(0% 0 0 / 0.595);
+  --color-fg-muted: oklch(0% 0 0 / 0.268);
+  --color-separator: oklch(0% 0 0 / 0.243);
+  --color-separator-weak: oklch(0% 0 0 / 0.134);
+  --color-tick: oklch(0% 0 0 / 0.44);
+  --color-fill: oklch(0% 0 0 / 0.134);
+  --color-fill-strong: oklch(0% 0 0 / 0.243);
+  --color-selected: oklch(0% 0 0 / 0.58);
+  --color-selected-fg: var(--gk-light-4);
+  --gk-red: oklch(46.2% 0.224 28.3);
+  --gk-green: oklch(39.9% 0.208 147.0);
+  --gk-orange: oklch(38.2% 0.171 67.2);
+  --gk-blue: oklch(48.9% 0.206 255.5);
+  --gk-purple: oklch(46.7% 0.227 312.4);
+  --gk-pink: oklch(46.6% 0.232 16.0);
+  --gk-teal: oklch(38.9% 0.118 212.0);
+  --gk-indigo: oklch(53.5% 0.203 278.1);
+  --gk-mint: oklch(33.5% 0.115 192.4);
+  --color-info: oklch(48.1% 0.206 255.5);
+  --color-danger-on-tint: oklch(48.2% 0.224 28.3);
+  --color-info-on-tint: oklch(48.9% 0.206 255.5);
+  --color-aimark: oklch(46.7% 0.12 312);
+  --color-aimark-on-tint: oklch(49.5% 0.12 312);
+  --shadow-card: 0 0 0 0.5px oklch(0% 0 0 / 0.06), 0 1px 2px oklch(0% 0 0 / 0.08);
+  --shadow-card-hover: 0 0 0 0.5px oklch(0% 0 0 / 0.08), 0 4px 16px oklch(0% 0 0 / 0.12);
+}
+
+/*
+ * Glass material. Contrast is checked against the worst-case background composited under the fill.
+ * Kept outside --color-* so the light block above stays the only light token block.
+ */
+:root {
+  --glass-fill: rgb(28 28 30 / 0.65);
+  --glass-sheet: rgb(28 28 30 / 0.88);
+  --glass-palette: rgb(28 28 30 / 0.8);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 0 0 1px rgb(255 255 255 / 0.10);
+  --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.5), 0 0 0 0.5px rgb(255 255 255 / 0.10);
+  --page-edge-shadow: -12px 0 30px rgb(0 0 0 / 0.45);
+  --glass-light: rgb(255 255 255 / 0.16);
+  --glass-blur: 24px;
+  --wash-a: rgb(0 136 255 / 0.22);
+  --wash-b: rgb(150 80 255 / 0.2);
+  --wash-c: rgb(0 200 170 / 0.14);
+  --seg-track: rgb(127 127 127 / 0.2);
+  --seg-pill: oklch(62% 0.004 286);
+  --seg-pill-shadow: 0 2px 6px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --seg-on: var(--color-surface);
+  /* Knob vs. on-track and on-track vs. card are both >= 3:1. */
+  --toggle-on: oklch(58% 0.16 147);
+  --toggle-off: oklch(60% 0.006 286);
+  --glass-danger: var(--color-danger-on-tint);
+  --accent-tint: var(--color-accent-tint);
+}
+html[data-theme="light"] {
+  --glass-fill: rgb(255 255 255 / 0.55);
+  --glass-sheet: rgb(255 255 255 / 0.9);
+  --glass-palette: rgb(255 255 255 / 0.75);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 0 1px rgb(255 255 255 / 0.45);
+  --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.14), 0 0 0 0.5px rgb(0 0 0 / 0.10);
+  --page-edge-shadow: -12px 0 30px rgb(0 0 0 / 0.12);
+  --glass-light: rgb(255 255 255 / 0.55);
+  --wash-a: rgb(0 136 255 / 0.2);
+  --wash-b: rgb(150 80 255 / 0.16);
+  --wash-c: rgb(0 200 170 / 0.16);
+  --seg-track: rgb(127 127 127 / 0.16);
+  --seg-pill: oklch(100% 0 0);
+  --seg-pill-shadow: 0 2px 6px rgb(0 0 0 / 0.12), 0 0 0 0.5px rgb(0 0 0 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --seg-on: var(--color-accent-text);
+  --glass-danger: var(--color-danger);
+  --toggle-on: oklch(52.3% 0.135 144.2);
+  --toggle-off: oklch(60% 0.006 286);
+  --accent-tint: var(--color-accent-tint);
+}
+/* Blur 0 (data-blur="none"): dense translucent surfaces only, the lightest option. */
+html[data-blur="none"] { --glass-fill: rgb(28 28 30 / 0.92); --glass-sheet: rgb(28 28 30); --glass-palette: rgb(28 28 30); }
+html[data-blur="none"][data-theme="light"] { --glass-fill: rgb(255 255 255 / 0.9); --glass-sheet: rgb(255 255 255); --glass-palette: rgb(255 255 255); }
+/* OS settings: reduce transparency → frost; increase contrast → add an edge and densify. */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-fill: rgb(28 28 30 / 0.97); --glass-sheet: rgb(28 28 30); --glass-palette: rgb(28 28 30); }
+  html[data-theme="light"] { --glass-fill: rgb(255 255 255 / 0.96); --glass-sheet: rgb(255 255 255); --glass-palette: rgb(255 255 255); }
+}
+@media (prefers-contrast: more) {
+  :root { --glass-fill: rgb(28 28 30 / 0.94); --glass-sheet: rgb(28 28 30); --glass-palette: rgb(28 28 30); --glass-edge: 0 0 0 1.5px var(--color-fg); }
+  html[data-theme="light"] { --glass-fill: rgb(255 255 255 / 0.92); --glass-sheet: rgb(255 255 255); --glass-palette: rgb(255 255 255); --glass-edge: 0 0 0 1.5px var(--color-fg); }
+}
+/*
+ * Content surfaces become frosted too when the background wash is on (data-wash="on"): translucent fills with a rim.
+ * No backdrop-filter here (the wash below is a smooth gradient), so any number of cards costs nothing extra.
+ * Use --color-surface-solid* where content underneath must be hidden.
+ */
+html[data-wash="on"] {
+  --color-surface-raised: rgb(34 34 38 / 0.7);
+  --color-surface-elevated: rgb(42 42 46 / 0.72);
+  --color-surface-overlay: rgb(58 58 62 / 0.75);
+  --card-rim: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 0 0 0.5px rgb(255 255 255 / 0.09), 0 8px 24px rgb(0 0 0 / 0.3);
+}
+html[data-theme="light"][data-wash="on"] {
+  --color-surface-raised: rgb(255 255 255 / 0.68);
+  --color-surface-elevated: rgb(255 255 255 / 0.82);
+  --color-surface-overlay: rgb(255 255 255 / 0.9);
+  --card-rim: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 0 0 0.5px rgb(0 0 0 / 0.05), 0 6px 20px rgb(0 0 0 / 0.05);
+}
+@media (prefers-contrast: more), (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  html[data-wash="on"] {
+    --color-surface-raised: var(--gk-gray-2);
+    --color-surface-elevated: var(--gk-gray-3);
+    --color-surface-overlay: var(--gk-gray-4);
+    --card-rim: 0 0 #0000;
+  }
+  html[data-theme="light"][data-wash="on"] {
+    --color-surface-raised: var(--gk-light-2);
+    --color-surface-elevated: var(--gk-light-3);
+    --color-surface-overlay: var(--gk-light-4);
+    --card-rim: 0 0 #0000;
+  }
+}
+/* Never stack translucency: only the outermost surface is translucent; glass surfaces keep opaque content. */
+html[data-wash="on"] :where(.glass-surface, .glass) * {
+  --color-surface-raised: var(--color-surface-solid);
+  --color-surface-overlay: var(--color-surface-solid-overlay);
+  --card-rim: 0 0 #0000;
+}
+html[data-wash="on"] :where(.ui-group, .card-material) * { --color-surface-raised: transparent; }
+/*
+ * "Reduce motion" (data-motion="reduced" or the OS setting) stops CSS motion too. Durations become 0.01ms rather
+ * than none, so components waiting for transitionend/animationend still close. Spinners are exempt.
+ */
+html[data-motion="reduced"] :is(*, *::before, *::after):not(.animate-spin) {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(*, *::before, *::after):not(.animate-spin) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Floating glass (tab bars, floating buttons). Position via utilities. */
+  .glass {
+    background: var(--glass-fill);
+    color: var(--color-fg);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+    box-shadow: var(--glass-edge), var(--glass-shadow);
+    isolation: isolate;
+  }
+  /* Light under the finger (can be turned off). Compositor only. */
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(120px circle at var(--lx, 50%) var(--ly, 0%), var(--glass-light), transparent 70%);
+    opacity: var(--lo, 0);
+    transition: opacity 0.15s;
+  }
+  /* In-flow glass: sheets, menus, alerts (denser). */
+  .glass-surface {
+    background: var(--glass-sheet);
+    color: var(--color-fg);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+    box-shadow: var(--glass-edge), var(--glass-shadow);
+  }
+  /* Primary action: tinted glass. Text uses accent-fg. */
+  .glass-prominent {
+    background: color-mix(in oklch, var(--color-accent) 86%, transparent);
+    color: var(--color-accent-fg);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 18px color-mix(in oklch, var(--color-accent) 35%, transparent);
+  }
+  /* The glass drop while pressing (knobs, selection pills). The fallback when refraction is unavailable. */
+  .glass-lens {
+    background: rgb(255 255 255 / 0.18) !important;
+    -webkit-backdrop-filter: blur(1.5px) saturate(1.9) brightness(1.08);
+    backdrop-filter: blur(1.5px) saturate(1.9) brightness(1.08);
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.95), inset 0 -1px 2px rgb(0 0 0 / 0.18), inset 0 0 0 0.5px rgb(255 255 255 / 0.6), 0 4px 14px rgb(0 0 0 / 0.18) !important;
+  }
+  /*
+   * Background wash: three soft colour fields behind everything, so glass has something to blur and bend.
+   * Drawn in viewport coordinates by both the outer frame (.glass-wash) and the stage's <main>, so the refracted
+   * image contains it. Outside a stage only the outer frame draws.
+   */
+  .glass-wash,
+  canvas[data-glass-stage] > main {
+    background-image:
+      radial-gradient(60vmax 50vmax at 88% -8%, var(--wash-a), transparent 70%),
+      radial-gradient(55vmax 55vmax at -12% 42%, var(--wash-b), transparent 70%),
+      radial-gradient(60vmax 45vmax at 70% 108%, var(--wash-c), transparent 70%);
+    background-size: 100vw 100svh;
+    background-repeat: no-repeat;
+  }
+  /* Shift by the sidebar width so the stage image lines up with the outer frame (set --shell-x on the column). */
+  canvas[data-glass-stage] > main { background-position: calc(-1 * var(--shell-x, 0px)) 0; }
+  html[data-wash="off"] :is(.glass-wash, canvas[data-glass-stage] > main) { background-image: none; }
+  @media (prefers-contrast: more), (forced-colors: active), (prefers-reduced-transparency: reduce) {
+    :is(.glass-wash, canvas[data-glass-stage] > main) { background-image: none; }
+  }
+  html[data-blur="none"] :is(.glass, .glass-surface, .glass-prominent, .glass-lens) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* Glass the stage is already drawing with refraction: the blur is in the stage image, not CSS. */
+  [data-lens-on] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html[data-light="off"] .glass::after { display: none; }
+  html[data-light="off"] .glass { box-shadow: var(--glass-shadow); }
+  @media (prefers-reduced-transparency: reduce) {
+    :is(.glass, .glass-surface, .glass-prominent, .glass-lens) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    .glass-prominent { background: var(--color-accent); }
+  }
+  /*
+   * Forced colours (e.g. Windows high contrast): browsers keep backdrop-filter, so remove it here, paint Canvas and
+   * draw a CanvasText outline (outline, so the box size does not change). Pressable glass uses ButtonFace/ButtonText.
+   */
+  @media (forced-colors: active) {
+    :is(.glass, .glass-surface, .glass-prominent, .glass-lens) {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      background: Canvas !important;
+      color: CanvasText;
+      box-shadow: none !important;
+      outline: 1px solid CanvasText !important;
+      outline-offset: -1px;
+    }
+    :is(.glass, .glass-prominent):is(button, a, [role="button"]) {
+      background: ButtonFace !important;
+      color: ButtonText;
+      outline-color: ButtonText !important;
+    }
+    .glass::after { display: none !important; }
+  }
+
+  /* Toggle. The knob moves via left/width (not transform). */
+  .ui-toggle { position: relative; width: 64px; height: 44px; flex: none; display: grid; place-items: center; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+  .ui-toggle:focus-visible { outline: none; }
+  .ui-toggle:focus-visible .ui-toggle-track { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-fg); }
+  .ui-toggle-track { position: absolute; left: 6px; top: 8px; width: 52px; height: 28px; border-radius: 14px; background: var(--toggle-off); transition: background 0.18s; }
+  .ui-toggle.on .ui-toggle-track { background: var(--toggle-on); }
+  .ui-toggle-knob { position: absolute; left: 8px; top: 10px; width: 28px; height: 24px; border-radius: 12px; background: var(--color-on-fill); box-shadow: 0 2px 4px rgb(0 0 0 / 0.2), 0 0 0 0.5px rgb(0 0 0 / 0.06); will-change: left, width; contain: paint; }
+  .ui-toggle:disabled { opacity: 0.45; }
+  .ui-slider-thumb { background: var(--color-on-fill); box-shadow: 0 1px 4px rgb(0 0 0 / 0.3), 0 0 0 0.5px rgb(0 0 0 / 0.06); }
+  html[data-theme="light"] .ui-slider-thumb { box-shadow: 0 1px 4px rgb(0 0 0 / 0.2), 0 0 0 1px var(--color-fg-3); }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--seg-track); position: relative; touch-action: pan-y; }
+  .seg button { min-height: 34px; border-radius: 10px; font-size: var(--text-caption); font-weight: 600; position: relative; z-index: 1; color: var(--color-fg-2); transition: color 0.22s cubic-bezier(0.32, 0.72, 0, 1); padding: 0 6px; white-space: nowrap; }
+  .seg button.on { color: var(--seg-on); font-weight: 800; transition-delay: 0.12s; }
+  .seg.press button.on { color: var(--color-fg); }
+  .seg button { transition: color 0.22s cubic-bezier(0.32, 0.72, 0, 1), transform 0.26s cubic-bezier(0.34, 1.4, 0.64, 1); }
+  .seg button.lens-zoom { transform: scale(1.18); }
+  .seg .pill { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 10px; background: var(--seg-pill); box-shadow: var(--seg-pill-shadow); z-index: 0; pointer-events: none; transition: background-color 0.22s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.22s cubic-bezier(0.32, 0.72, 0, 1); }
+  .seg[aria-disabled] button { cursor: not-allowed; opacity: 0.55; }
+  .seg button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+  .ui-menu-wrap { position: relative; display: inline-flex; }
+  .ui-menu-btn { min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; color: var(--color-fg-2); font-size: var(--text-caption); font-weight: 600; }
+  .ui-menu-btn:hover { background: var(--color-fill); }
+  .ui-menu-btn:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .ui-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; min-width: 220px; max-width: 300px; max-height: min(60dvh, 420px); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border-radius: var(--radius-pop); transform-origin: top right; }
+  .ui-menu.left { right: auto; left: 0; transform-origin: top left; }
+  .ui-menu.up { top: auto; bottom: calc(100% + 6px); }
+  .ui-menu-group { font-size: var(--text-footnote); color: var(--color-fg-2); padding: 8px 12px 4px; }
+  .ui-menu-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 12px 0 6px; border-radius: calc(var(--radius-pop) - 6px); font-size: var(--text-body-lg); text-align: left; color: var(--color-fg); }
+  .ui-menu-item:hover, .ui-menu-item:focus-visible { background: color-mix(in oklch, var(--color-fg) 9%, transparent); outline: none; }
+  .ui-menu-item.danger { color: var(--glass-danger); }
+  .ui-menu-item:disabled { color: var(--color-fg-2); cursor: default; }
+  .ui-menu-item:disabled:hover { background: none; }
+  .ui-menu-check { width: 18px; text-align: center; font-weight: 800; flex: none; }
+  .ui-menu-label { flex: 1; }
+  .ui-menu-icon { display: grid; place-items: center; width: 20px; color: var(--color-fg-2); }
+  .glass-surface.palette-glass { background: var(--glass-palette); }
+  .palette-backdrop { pointer-events: none; background: color-mix(in oklch, var(--color-surface) 25%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+  html[data-blur="none"] .palette-backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in oklch, var(--color-scrim) 30%, transparent); }
+  @media (prefers-reduced-transparency: reduce) {
+    .palette-backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: color-mix(in oklch, var(--color-scrim) 30%, transparent); }
+  }
+  .palette-row { position: relative; isolation: isolate; margin-inline: 6px; width: calc(100% - 12px); padding-inline: 10px; border-radius: 12px; text-align: left; }
+  .palette-sel { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: color-mix(in oklch, var(--color-fg) 6%, transparent); box-shadow: inset 0 0 0 1.5px var(--color-accent-text), inset 0 2.5px 0 rgb(255 255 255 / 0.3); }
+  .ui-alert-b { flex: 1; min-height: 48px; border-radius: 24px; font-size: var(--text-body-lg); font-weight: 700; background: color-mix(in oklch, var(--color-fg) 9%, transparent); color: var(--color-fg); }
+  .ui-alert-b.primary { background: var(--color-accent); color: var(--color-accent-fg); }
+  .ui-alert-b.primary.danger { background: var(--color-danger-strong); color: var(--color-on-fill); }
+  .ui-group { border-radius: var(--radius-card); background: var(--color-surface-raised); overflow: hidden; }
+  .ui-rows > *, .ui-group > * { position: relative; }
+  .ui-rows > * + *::before, .ui-group > * + *::before { content: ""; position: absolute; top: 0; left: var(--row-inset, calc(var(--spacing) * 4)); right: 0; height: 1px; background: var(--color-separator-weak); pointer-events: none; }
+}

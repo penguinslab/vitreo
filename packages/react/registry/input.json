@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "input",
+  "dependencies": [],
+  "registryDependencies": [
+    "@vitreo/glass-styles",
+    "@vitreo/glass-utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/Input.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport type { InputHTMLAttributes } from \"react\";\nimport { FOCUS_RING } from \"./focus-ring\";\n\n// Input. For IME (Japanese, Chinese, ...) Enter handlers, callers must check `isComposing`.\n// **Only write `outline-none` together with a replacement ring** (`FOCUS_RING`): a bare `outline-none` silently\n// cancels the ring in Tailwind v4.\n/** Input look. Use it for <textarea> / <select> that should match (do not copy the class list). */\nexport const INPUT_CLASS = `w-full rounded-control bg-surface-raised border border-separator px-3 py-2 text-body text-fg placeholder:text-fg-3 outline-none transition-colors ${FOCUS_RING}`;\n\n/** Look of fields that open something (`Select`, `DateField`): value on the left, an indicator on the right. Derived from INPUT_CLASS. */\nexport const FIELD_BUTTON_CLASS = `${INPUT_CLASS} min-w-0 flex items-center justify-between gap-2 text-left disabled:opacity-50 disabled:cursor-not-allowed`;\n\nexport function Input({ className = \"\", ...rest }: InputHTMLAttributes<HTMLInputElement>) {\n  return <input className={`${INPUT_CLASS} ${className}`} {...rest} />;\n}\n"
+    }
+  ]
+}

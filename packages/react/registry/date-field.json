@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-field",
+  "type": "registry:ui",
+  "title": "date-field",
+  "dependencies": [],
+  "registryDependencies": [
+    "@vitreo/date-picker",
+    "@vitreo/glass-styles",
+    "@vitreo/glass-utils",
+    "@vitreo/input"
+  ],
+  "files": [
+    {
+      "path": "src/components/DateField.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport { useRef, useState } from \"react\";\nimport { DatePicker, type DatePickerLabels } from \"./DatePicker\";\nimport { FOCUS_RING } from \"./focus-ring\";\nimport { FIELD_BUTTON_CLASS } from \"./Input\";\n\n/**\n * 2026-11-09 → a localized long date. Read as a wall-clock date (no timezone shift).\n * `short` omits the year when it is the current year (narrow fields).\n */\nexport function formatFieldDate(date: string, short = false, locale?: string): string {\n  const [y, m, d] = date.split(\"-\").map(Number);\n  if (!y || !m || !d) return date;\n  const thisYear = short && y === new Date().getFullYear();\n  return new Intl.DateTimeFormat(locale, {\n    timeZone: \"UTC\",\n    weekday: \"short\",\n    month: \"short\",\n    day: \"numeric\",\n    ...(thisYear ? {} : { year: \"numeric\" }),\n  }).format(new Date(Date.UTC(y, m - 1, d)));\n}\n\n/**\n * A field for one date. Pressing it opens the glass `DatePicker`. A replacement for the native `<input type=\"date\">`.\n * Value is `YYYY-MM-DD`, or `\"\"` for no date.\n *\n * Not for: browsing day by day (use `Stepper`) or times (keep the native `<input type=\"time\">`).\n */\nexport function DateField({\n  value,\n  onChange,\n  label,\n  id,\n  clearable,\n  max,\n  placeholder = \"Choose date\",\n  disabled,\n  locale,\n  pickerLabels,\n  className = \"\",\n  buttonClassName,\n}: {\n  value: string;\n  onChange: (value: string) => void;\n  /** Accessible name (e.g. \"Due\"). */\n  label: string;\n  id?: string;\n  /** Can be reset to no date (shows \"No date\" in the picker). */\n  clearable?: boolean;\n  max?: string;\n  placeholder?: string;\n  disabled?: boolean;\n  locale?: string;\n  pickerLabels?: Partial<DatePickerLabels>;\n  className?: string;\n  buttonClassName?: string;\n}) {\n  const [open, setOpen] = useState(false);\n  const btn = useRef<HTMLButtonElement>(null);\n  return (\n    <div className={`relative ${className}`}>\n      {/* A field-shaped button (value left, icon right). Button variants are fills, not field shapes. */}\n      <button\n        ref={btn}\n        type=\"button\"\n        id={id}\n        disabled={disabled}\n        aria-haspopup=\"dialog\"\n        aria-expanded={open}\n        aria-label={`${label}: ${value ? formatFieldDate(value, false, locale) : placeholder}`}\n        onClick={() => setOpen((v) => !v)}\n        className={`${buttonClassName ?? FIELD_BUTTON_CLASS} ${FOCUS_RING}`}\n      >\n        <span className={`min-w-0 flex-1 truncate font-data ${value ? \"\" : \"text-fg-3\"}`}>\n          {value ? formatFieldDate(value, true, locale) : placeholder}\n        </span>\n        <svg\n          aria-hidden\n          viewBox=\"0 0 24 24\"\n          className={`w-4 h-4 shrink-0 ${disabled ? \"text-fg-3\" : \"text-fg-2\"}`}\n          fill=\"none\"\n          stroke=\"currentColor\"\n          strokeWidth=\"2\"\n          strokeLinecap=\"round\"\n          strokeLinejoin=\"round\"\n        >\n          <rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\" />\n          <path d=\"M16 2v4M8 2v4M3 10h18\" />\n        </svg>\n      </button>\n      {open && (\n        <DatePicker\n          selected={value}\n          onSelect={onChange}\n          onClose={() => {\n            setOpen(false);\n            // Return focus to the field so keyboard users keep their place.\n            btn.current?.focus();\n          }}\n          max={max}\n          locale={locale}\n          labels={pickerLabels}\n          onClear={clearable && value ? () => onChange(\"\") : undefined}\n        />\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

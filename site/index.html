@@ -1,0 +1,219 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>vitreo — Liquid Glass for the web and for AI agents</title>
+<meta name="description" content="Liquid Glass for the web, made for AI agents: a WebGL2 stage that bends light, React components, design tokens, and rules your agent can follow.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<script type="module" src="./src/main.js"></script>
+
+<nav class="glass is-clear css nav" id="nav" aria-label="Main">
+  <span class="nav__mark">vitreo</span>
+  <span class="nav__links"><a href="#features">Properties</a><a href="#play">Playground</a><a href="#kit">Parts</a><a href="#steps">Principles</a><a href="#faq">FAQ</a></span>
+  <select class="lang" data-lang aria-label="Language"></select>
+  <a class="btn" href="#use">Get started</a>
+</nav>
+<div class="glass is-clear css dock" id="dock">
+  <div class="dock__label" aria-live="polite"><span id="dockLabel">Intro</span></div>
+  <div class="dock__dots" id="dots" role="group" aria-label="Go to a section"></div>
+</div>
+
+<main>
+  <section class="stage hero pad" id="top" data-name="Intro" data-blobs="0.16,0.24,0.42|0.86,0.2,0.4|0.72,0.8,0.46|0.2,0.84,0.36">
+    <div class="glass is-thin orn o1" data-lens data-liquid data-frost="0" data-bevel="1.6" aria-hidden="true"></div>
+    <div class="glass is-thin orn o2" data-lens data-liquid data-frost="1" data-bevel="1.5" aria-hidden="true"></div>
+    <div class="glass is-thin orn o3" data-lens data-liquid data-frost="0" data-bevel="1.4" aria-hidden="true"></div>
+    <div class="glass is-thin orn o4" data-lens data-liquid data-frost="0" data-bevel="1.6" data-mag="1.4" aria-hidden="true"></div>
+    <div class="glass is-thin orn o5" data-lens data-liquid aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <span class="glass is-clear hero__chip" data-lens data-frost="6">BENDS LIGHT</span>
+      <h1 data-ink data-t><span>Glass that</span><span>bends the screen.</span></h1>
+      <p class="hero__lead" data-ink>Liquid Glass is the interface material Apple announced in 2025. It does not blur away what lies beneath; it bends it like a lens and lets it through. You can grab the round pieces of glass on this page and move them.</p>
+      <div class="hero__btns"><a class="btn" href="#features">See the properties</a><a class="glass is-clear btn" data-lens data-frost="6" href="#steps">Read the principles</a></div>
+      <div class="glass win" data-lens data-frost="12" aria-label="Example of a glass panel">
+        <div class="win__bar"><b>Liquid Glass</b><span style="margin-right:56px">What this panel is made of</span></div>
+        <button class="glass more" id="more" type="button" data-lens data-frost="14" aria-label="Open the example menu" aria-expanded="false"><span class="dots" aria-hidden="true">⋯</span><span class="items"><span>The menu</span><span>grows out of</span><span>the button you press</span></span></button>
+        <h2>This panel is glass too. The colour behind shows through and bends at the rim.</h2>
+        <div class="win__grid">
+          <div class="chip"><b>12px</b><span>Blur of this panel</span></div>
+          <div class="chip"><b>30px</b><span>Distance at which pieces start to join</span></div>
+          <div class="chip"><b>1.45×</b><span>Zoom of the magnifier below</span></div>
+        </div>
+        <div class="win__rows">
+          <div class="chip"><span>Press ⋯ at the top right and the button grows into a menu</span><span class="tick on"></span></div>
+          <div class="chip"><span>Bring the round pieces close and they join into one</span><span class="tick on"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="srcs" aria-hidden="true"><div class="srcs__t"><span>Refraction</span><span>Colour fringing</span><span>Rim light</span><span>Fusion</span><span>Stretch</span><span>Shadow</span><span>Translucency</span><span>Blur</span><span>Refraction</span><span>Colour fringing</span><span>Rim light</span><span>Fusion</span><span>Stretch</span><span>Shadow</span><span>Translucency</span><span>Blur</span></div></div>
+
+  <section class="stage say pad" id="why" data-name="Difference" data-strength=".4" data-blobs="0.9,0.1,0.3|0.05,0.9,0.28|1.1,0.9,0.2|-0.1,0.1,0.2">
+    <div class="glass is-thin orn lp" data-lens data-liquid data-mag="1.45" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow"><b>01</b> / What is different</p>
+      <div class="say__lines">
+        <p data-ink>Frosted glass blurs what is beneath and hides it.</p>
+        <p data-ink data-t>Liquid Glass <em>bends it and lets it through</em>.</p>
+        <p data-ink data-t>Touch it and it answers <em>like a liquid</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="features" data-name="Properties"><div class="wrap">
+    <div class="sec__head"><p class="eyebrow"><b>02</b> / Six properties</p><h2 class="h1">Six properties.</h2></div>
+    <div class="stage panel" id="bento" data-art="rings" data-blobs="0.1,0.16,0.44|0.9,0.3,0.42|0.62,0.9,0.46|0.18,0.8,0.36">
+      <div class="panel__bar">
+        <div class="glass is-clear seg" id="seg" data-lens data-frost="8" role="group" aria-label="Filter by kind">
+          <span class="seg__drop" id="segDrop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.12"></span>
+          <button type="button" id="seg-all" data-f="all" aria-pressed="true">All</button>
+          <button type="button" id="seg-body" data-f="body" aria-pressed="false">Light</button>
+          <button type="button" id="seg-work" data-f="work" aria-pressed="false">Motion</button>
+        </div>
+        <label class="glass is-clear dens" data-lens data-frost="8" for="dens">Glass density<input type="range" id="dens" min="0" max="100" value="58"><span class="dens__drop" id="densDrop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.25" aria-hidden="true"></span></label>
+      </div>
+      <div class="bento" id="cards">
+        <article class="glass card tall" data-lens data-c="body"><h3>Bends at the rim</h3><p>The closer to the rim, the more the picture beneath bends. The centre hardly bends at all. The rings behind the glass show it.</p><div class="card__ui"><div class="chip bars" aria-hidden="true"><i class="hi" style="--h:96"></i><i style="--h:70"></i><i style="--h:48"></i><i style="--h:30"></i><i style="--h:17"></i><i style="--h:9"></i><i style="--h:4"></i></div><div class="chip"><span>Bend strength, from the rim towards the centre</span><span>falls off at the power of 2.4</span></div></div></article>
+        <article class="glass card s3" data-lens data-c="body"><h3>Colours fringe</h3><p>Red, green and blue bend by slightly different amounts, so a rainbow line appears at the rim.</p><div class="card__ui"><div class="chip"><span>Offset</span><span>2.4px</span></div></div></article>
+        <article class="glass card s3" data-lens data-c="body"><h3>The rim catches light</h3><p>Only the rim facing the light brightens. The light tilts as you scroll.</p><div class="card__ui"><div class="chip"><span>Width of the lit rim</span><span>1.8px</span></div></div></article>
+        <article class="glass card" data-lens data-c="work"><h3>Joins when close</h3><p>Floating pieces grow a bridge when they come close and become one shape. Pull them apart and it snaps.</p><div class="card__ui"><div class="chip"><span>Joining distance</span><span>30px</span></div></div></article>
+        <article class="glass card" data-lens data-c="work"><h3>Swells when pressed</h3><p>It grows a little while pressed and springs back on release. You can press this card too.</p><div class="card__ui"><div class="chip"><span>Scale of a glass button</span><span>1.07×</span></div></div></article>
+        <article class="glass card" data-lens data-c="work"><h3>Density can change</h3><p>There is Clear, close to transparent, and Regular, made to carry text. Move the slider at the top right.</p><div class="card__ui"><div class="chip"><span>Slider to the left</span><span>Clear</span></div><div class="chip"><span>Slider to the right</span><span>Regular</span></div></div></article>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="pad sec" id="play" data-name="Playground"><div class="wrap">
+    <div class="sec__head"><p class="eyebrow"><b>03</b> / Playground</p><h2 class="h1">Touch as much as you like.</h2><p class="lead">Grab the glass and throw it. Press an empty spot in the frame to add a drop. Press a drop twice in a row to split it in two; hold an empty spot and the drops come to you. Split drops become one again when they overlap. Turn on Gravity above and they fall, and on a phone they flow the way you tilt it. The sliders change how the glass itself bends.</p></div>
+    <div class="stage panel play" id="playStage" data-art="type" data-shape="round" data-blobs="0.08,0.14,0.42|0.92,0.2,0.4|0.7,0.92,0.46|0.16,0.86,0.36">
+      <div class="play__bar">
+        <button type="button" class="glass is-clear pbtn" id="pAdd" data-lens data-frost="6">Add a drop</button>
+        <button type="button" class="glass is-clear pbtn" id="pScatter" data-lens data-frost="6">Scatter</button>
+        <button type="button" class="glass is-clear pbtn" id="pGather" data-lens data-frost="6">Gather</button>
+        <button type="button" class="glass is-clear pbtn" id="pReset" data-lens data-frost="6">Clear up</button>
+        <button type="button" class="glass is-clear pbtn" id="pPlate" data-lens data-frost="6" aria-pressed="true">Hide the plate</button>
+        <div class="play__sw"><div class="glass gsw play__grav" data-lens data-frost="10"><span id="lGrav">Gravity</span><button type="button" class="gsw__t" role="switch" aria-checked="false" aria-labelledby="lGrav" data-k="grav"><span class="gsw__drop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.15"></span></button></div>
+        <div class="glass gsw play__grav" data-lens data-frost="10"><span id="lSnd">Sound and vibration</span><button type="button" class="gsw__t" role="switch" aria-checked="false" aria-labelledby="lSnd" data-k="snd"><span class="gsw__drop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.15"></span></button></div></div>
+      </div>
+      <div class="play__box" id="box" aria-label="Frame where the glass moves"><div class="glass play__plate" id="plate" data-lens data-frost="6" aria-hidden="true"></div></div>
+      <div class="glass play__ctl" id="ctl" data-lens data-frost="14">
+        <div class="play__tabs" id="ctlTabs"><span>Adjust</span><button type="button" aria-expanded="false" aria-controls="pg0">Shape</button><button type="button" aria-expanded="false" aria-controls="pg1">Bending</button><button type="button" aria-expanded="false" aria-controls="pg2">Backdrop</button></div>
+        <div class="pg" id="pg0">
+        <h3>Glass shape</h3>
+        <div class="seg pseg" id="shapeSeg" role="group" aria-label="Glass shape"><span class="seg__drop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.12"></span><button type="button" data-v="round" aria-pressed="true">Circle</button><button type="button" data-v="sq" aria-pressed="false">Rounded</button><button type="button" data-v="pill" aria-pressed="false">Capsule</button></div>
+        <label class="gs">Size<input type="range" data-k="size" min="48" max="170" step="1" value="96"><output></output><span class="gs__drop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.25" aria-hidden="true"></span></label>
+        </div><div class="pg" id="pg1">
+        <h3>Bending</h3>
+        <label class="gs">Refraction<input type="range" data-k="refr" min="0" max="90" step="1" value="38"><output></output><span class="gs__drop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.25" aria-hidden="true"></span></label>
+        <label class="gs">Rim depth<input type="range" data-k="bevel" min="6" max="70" step="1" value="30"><output></output><span class="gs__drop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.25" aria-hidden="true"></span></label>
+        <label class="gs">Colour fringing<input type="range" data-k="disp" min="0" max="12" step="0.2" value="2.6"><output></output><span class="gs__drop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.25" aria-hidden="true"></span></label>
+        <label class="gs">Zoom<input type="range" data-k="mag" min="1" max="2.2" step="0.05" value="1"><output></output><span class="gs__drop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.25" aria-hidden="true"></span></label>
+        <label class="gs">Blur<input type="range" data-k="frost" min="0" max="16" step="0.5" value="0"><output></output><span class="gs__drop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.25" aria-hidden="true"></span></label>
+        <label class="gs">Reach<input type="range" data-k="k" min="1" max="90" step="1" value="30"><output></output><span class="gs__drop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.25" aria-hidden="true"></span></label>
+        </div><div class="pg" id="pg2">
+        <h3>What lies under</h3>
+        <div class="seg pseg" id="artSeg" role="group" aria-label="What lies under"><span class="seg__drop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.12"></span><button type="button" data-v="type" aria-pressed="true">Type</button><button type="button" data-v="grid" aria-pressed="false">Grid</button><button type="button" data-v="rings" aria-pressed="false">Rings</button><button type="button" data-v="none" aria-pressed="false">Plain</button></div>
+        <div class="gsw"><span id="lTint">Tint the glass</span><button type="button" class="gsw__t" role="switch" aria-checked="false" aria-labelledby="lTint" data-k="tint"><span class="gsw__drop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.15"></span></button></div>
+        <div class="gsw"><span id="lDark">Darken the whole page</span><button type="button" class="gsw__t" role="switch" aria-checked="false" aria-labelledby="lDark" data-k="dark"><span class="gsw__drop" data-lens data-frost="0" data-bevel="1.5" data-mag="1.15"></span></button></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="pad sec" id="kit" data-name="Parts"><div class="wrap">
+    <div class="sec__head"><p class="eyebrow"><b>04</b> / Components</p><h2 class="h1">Every part moves, too.</h2><p class="lead">Tabs, knobs, sheets, cards. Eleven parts you often see on screen, side by side. Each one can be grabbed with a finger.</p></div>
+    <div class="stage panel kit" id="kitStage" data-art="kit" data-strength=".6" data-blobs="0.1,0.1,0.4|0.92,0.3,0.42|0.6,0.96,0.44|0.1,0.8,0.36">
+      <div class="kc w3"><div class="kc__h"><h3>Trace the tabs</h3></div><div class="kc__b kc__b--tab"><p class="ktab-page" id="ktabPage" data-ink>Home</p>
+        <div class="ktab" id="ktab" role="tablist" aria-label="Switch screens"><span class="ktab__drop" data-lens data-frost="0" data-bevel=".6" data-mag="1.2"></span><button type="button" role="tab" aria-selected="true" data-ink>Home</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-ink>Search</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-ink>Alerts</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-ink>Settings</button></div></div></div>
+      <div class="kc w3"><div class="kc__h"><h3>Slide sideways</h3></div><div class="kc__b">
+        <div class="kslide" id="kslide"><span class="kslide__l" data-ink>Slide to open</span><button type="button" class="kslide__t" data-lens data-frost="0" data-bevel=".7" data-mag="1.3" aria-label="Open" aria-pressed="false"></button></div></div></div>
+      <div class="kc"><div class="kc__h"><h3>Turn the knob</h3><output id="kdialOut"></output></div><div class="kc__b" data-p="type">
+        <div class="kdial" id="kdial" role="slider" tabindex="0" aria-label="Magnification" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span class="kdial__disc" data-lens data-frost="0" data-bevel="1.6" data-mag="1.3"></span><span class="kdial__dot" data-lens data-liquid></span></div></div></div>
+      <div class="kc"><div class="kc__h"><h3>Count the drops</h3><output id="kstepOut"></output></div><div class="kc__b" data-p="stripes">
+        <div class="kstep"><button type="button" class="glass is-clear kstep__b" id="kstepDel" data-lens data-frost="4" aria-label="Remove a drop">−</button><div class="kstep__row" id="kstepRow" aria-hidden="true"></div><button type="button" class="glass is-clear kstep__b" id="kstepAdd" data-lens data-frost="4" aria-label="One more drop">+</button></div></div></div>
+      <div class="kc"><div class="kc__h"><h3>Hold to swell</h3></div><div class="kc__b" data-p="dots">
+        <button type="button" class="glass is-clear khold" id="khold" data-lens data-frost="0" data-bevel="1.6" data-mag="1.1">Hold</button></div></div>
+      <div class="kc"><div class="kc__h"><h3>Pull up the sheet</h3></div><div class="kc__b" data-p="type">
+        <div class="ksheet" id="ksheet"><div class="glass ksheet__s" data-lens data-frost="5"><button type="button" class="ksheet__grab" aria-label="Change the sheet height"></button><b>Sheet</b><p>It stops at three heights. The higher it goes, the more the text beneath blurs.</p></div></div></div></div>
+      <div class="kc"><div class="kc__h"><h3>Turn the light</h3></div><div class="kc__b" data-p="cross">
+        <div class="kpad" id="kpad" role="group" tabindex="0" aria-label="Light direction. Move it with the arrow keys; Home resets it"><span class="kpad__p" data-lens data-frost="0" data-bevel="1.4" data-mag="1.25"></span></div></div></div>
+      <div class="kc"><div class="kc__h"><h3>Flip the cards</h3></div><div class="kc__b" data-p="stripes">
+        <div class="kstack" id="kstack" role="group" tabindex="0" aria-label="Stack of cards. Flip with the left and right arrow keys"><div class="glass kstack__c" data-lens data-frost="8"><b>Fluid</b><span>Changes shape when touched</span></div><div class="glass kstack__c" data-lens data-frost="8"><b>Reflection</b><span>The rim picks up light</span></div><div class="glass kstack__c" data-lens data-frost="8"><b>Refraction</b><span>Bends what is beneath</span></div></div></div></div>
+      <div class="kc"><div class="kc__h"><h3>Pull to refresh</h3><output id="kpullOut"></output></div><div class="kc__b" data-p="type">
+        <div class="kpull" id="kpull" role="button" tabindex="0" aria-label="Pull down to refresh. Enter refreshes too"><span class="kpull__a" data-lens data-liquid></span><span class="kpull__d" data-lens data-liquid></span></div></div></div>
+      <div class="kc"><div class="kc__h"><h3>Swipe the alert away</h3></div><div class="kc__b kc__b--toast" data-p="dots">
+        <div class="glass ktoast" id="ktoast" data-lens data-frost="10" role="status">One drop has arrived. Swipe sideways to dismiss.</div>
+        <button type="button" class="glass is-clear pbtn" id="ktoastBtn" data-lens data-frost="6">Show the alert</button></div></div>
+      <div class="kc"><div class="kc__h"><h3>Open search</h3></div><div class="kc__b" data-p="stripes">
+        <div class="glass is-clear ksearch" id="ksearch" data-lens data-frost="6"><button type="button" class="ksearch__b" aria-label="Open search" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><input type="search" placeholder="Find a drop" aria-label="Search term" tabindex="-1"><button type="button" class="ksearch__x" aria-label="Close search" tabindex="-1">×</button></div></div></div>
+    </div>
+  </div></section>
+
+  <section class="pad sec" id="steps" data-name="Principles"><div class="wrap">
+    <div class="sec__head"><p class="eyebrow"><b>05</b> / Three rules</p><h2 class="h1">Three principles for using it.</h2></div>
+    <div class="steps">
+      <article class="step" style="--i:0" data-tone="dark"><b>01</b><div><h3>Use it only on the control layer</h3><p>Use it for parts that float above content, such as navigation and buttons. Body text and lists themselves are not glass. These three cards are solid fills too.</p></div></article>
+      <article class="step" style="--i:1" data-tone="dark"><b>02</b><div><h3>No glass over a surface meant for reading</h3><p>The more you stack, the less you can read beneath. The only glass allowed on top of glass is a small part such as a slider thumb.</p></div></article>
+      <article class="step" style="--i:2" data-tone="dark"><b>03</b><div><h3>Decide legibility first</h3><p>Glass that carries text is made dense. Near-transparent glass is kept to small parts placed over pictures and photos.</p></div></article>
+    </div>
+  </div></section>
+
+  <section class="pad" data-name="Numbers"><div class="wrap">
+    <div class="sec__head"><p class="eyebrow"><b>06</b> / In numbers</p><h2 class="h1">Liquid Glass in numbers.</h2></div>
+    <div class="stats" data-tone="solid">
+      <div class="stat"><b>2025</b><span>Year Apple announced it (WWDC25)</span></div>
+      <div class="stat"><b>26</b><span>Number of the first OS to carry it (iOS 26 and others)</span></div>
+      <div class="stat"><b>2</b><span>Kinds of density (Regular and Clear)</span></div>
+    </div>
+    <p class="note">The year, the OS number and the kinds follow Apple's announcement and developer documentation.</p>
+  </div></section>
+
+  <section class="pad sec" id="faq" data-name="Questions"><div class="wrap">
+    <div class="faq">
+      <div class="sec__head"><p class="eyebrow"><b>07</b> / Good questions</p><h2 class="h1">Good questions.</h2></div>
+      <div class="faq__list">
+        <button class="faq__q" id="q1" type="button" aria-expanded="true" aria-controls="a1">How is it different from frosted-glass design?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+        <div class="faq__a" id="a1"><div><p>Frosted glass only blurs what is beneath. Liquid Glass bends the picture beneath at the rim, adds rim light and colour fringing, and changes shape when touched.</p></div></div>
+        <button class="faq__q" id="q2" type="button" aria-expanded="false" aria-controls="a2">Can it be built for the web?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+        <div class="faq__a" id="a2"><div><p>Blur alone can be done in CSS. Bending needs an SVG filter (Chromium only) or WebGL. The large surfaces on this page are drawn with WebGL.</p></div></div>
+        <button class="faq__q" id="q3" type="button" aria-expanded="false" aria-controls="a3">Doesn't it get hard to read?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+        <div class="faq__a" id="a3"><div><p>It does. The busier the backdrop, the more the text loses. On this page, glass that carries text is made dense, and devices set to reduce transparency get a view without glass.</p></div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="pad sec" id="use" data-name="Use it"><div class="wrap">
+    <div class="sec__head"><p class="eyebrow"><b>08</b> / Use it</p><h2 class="h1">Ask your agent. Get glass that reads.</h2></div>
+    <div class="use">
+      <article class="use__card"><h3>With an agent</h3><p>The skill tells it where glass goes, and the checker catches glass on glass and unreadable labels before the agent says it is done.</p>
+        <div class="code"><pre tabindex="0" aria-label="Install the Claude Code plugin"><code>/plugin marketplace add penguinslab/vitreo
+/plugin install liquid-glass@vitreo</code></pre><button class="btn code__copy" type="button">Copy</button></div>
+        <p class="use__note" data-t>Other agents: give them <a href="./llms.txt">llms.txt</a> or the <a href="./skill/SKILL.md">skill</a>.</p></article>
+      <article class="use__card"><h3>In your code</h3><p>The WebGL engine that bends the glass on this page, 40 React components, and the tokens. One package, MIT.</p>
+        <div class="code"><pre tabindex="0" aria-label="Install command"><code>pnpm add vitreo</code></pre><button class="btn code__copy" type="button">Copy</button></div>
+        <div class="code"><pre tabindex="0" aria-label="Import"><code>import { createStage } from "vitreo";
+import { Segmented } from "vitreo/react";</code></pre><button class="btn code__copy" type="button">Copy</button></div>
+        <p class="use__note" data-t>Or copy one component: <a href="./r/registry.json">shadcn registry</a>.</p></article>
+    </div>
+    <div class="use__btns"><a class="btn" href="https://github.com/penguinslab/vitreo">View on GitHub</a><a class="btn btn--line" href="./design-system/index.html">Browse the parts</a></div>
+  </div></section>
+
+  <section class="pad" id="start" data-name="Try it"><div class="wrap">
+    <div class="stage close" data-art="word" data-blobs="0.84,0.18,0.44|0.14,0.86,0.4|0.92,0.9,0.36|0.46,0.06,0.3">
+      <div class="glass is-thin orn o1" data-lens data-liquid data-frost="0" data-bevel="1.6" aria-hidden="true"></div>
+      <div class="glass is-thin orn o4" data-lens data-liquid data-frost="0" data-bevel="1.6" data-mag="1.4" aria-hidden="true"></div>
+      <p class="eyebrow"><b>09</b> / Try it</p>
+      <h2 class="h1" data-ink>Touching is faster than reading.</h2>
+      <p class="lead" data-ink>Go back to the playground and push the sliders all the way.</p>
+      <a class="glass is-clear btn" data-lens data-frost="4" data-bevel="1.4" href="#play">Open the playground</a>
+    </div>
+  </div></section>
+
+  <footer class="foot pad" id="foot" data-tone="dark"><div class="wrap">
+    <div class="foot__big" aria-hidden="true">vitreo</div>
+    <div class="foot__row"><span>vitreo is open source under the MIT licence. Liquid Glass is the name of Apple's design; this project is not affiliated with Apple.</span><select class="lang" data-lang aria-label="Language"></select><span><a href="https://github.com/penguinslab/vitreo">GitHub</a> · ©2026 Penguins Lab (<a href="https://github.com/dory111111">@dory111111</a>)</span></div>
+  </div></footer>
+</main>
+
+
+</body></html>

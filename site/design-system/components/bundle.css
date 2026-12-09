@@ -1,0 +1,64 @@
+/* Liquid Glass LP components. Every value reads tokens.css. */
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Noto+Sans+JP:wght@400;700&display=swap");
+.lgp, .lgp * { box-sizing: border-box; }
+.lgp { font-family: var(--font-jp); color: var(--text); background: var(--ground); -webkit-font-smoothing: antialiased; }
+.lgp :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* Backdrop: a mesh of the four backdrop colours on ground */
+.lg-backdrop { position: relative; isolation: isolate; overflow: hidden; background: var(--ground); }
+.lg-backdrop::before { content: ""; position: absolute; inset: -20%; z-index: -1; filter: blur(40px);
+  background: radial-gradient(38% 46% at 22% 30%, var(--backdrop-sky), transparent 70%), radial-gradient(34% 42% at 78% 24%, var(--backdrop-rose), transparent 70%), radial-gradient(40% 44% at 64% 78%, var(--backdrop-sun), transparent 70%), radial-gradient(30% 36% at 28% 82%, var(--backdrop-mint), transparent 70%); }
+
+/* Glass: Regular by default */
+.lg { position: relative; isolation: isolate; border-radius: var(--radius-card); color: var(--glass-ink); background: var(--glass-regular-fill); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(var(--blur-regular)) saturate(var(--sat-regular)); box-shadow: var(--glass-bevel); --x: 50%; --y: 0%; }
+.lg::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(160deg, var(--glass-rim-hi), var(--glass-rim-lo) 35%, transparent 60%, var(--glass-rim-lo)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.lg::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .2s ease-out; background: radial-gradient(180px circle at var(--x) var(--y), rgba(255, 255, 255, .28), transparent 70%); }
+.lg:hover::after { opacity: 1; }
+.lg--clear { border-radius: var(--radius-pill); background: var(--glass-clear-fill); -webkit-backdrop-filter: blur(8px) saturate(110%); backdrop-filter: blur(var(--blur-clear)) saturate(var(--sat-clear)); box-shadow: var(--glass-float), inset 0 1px 0 var(--glass-rim-hi), inset 0 -1px 0 var(--glass-rim-lo); }
+.lg--thin { background: var(--glass-thin-fill); }
+.lg-muted { color: var(--glass-ink-muted); }
+.lg-chip { border-radius: var(--radius-chip); background: var(--glass-chip-fill); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(var(--blur-chip)); padding: 12px 14px; font: 500 13px/1.5 var(--font-jp); color: var(--glass-ink); }
+@media (prefers-reduced-transparency: reduce) { .lg, .lg-chip { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--ground-raised); } }
+@media (prefers-contrast: more) { .lg::before { background: currentColor; opacity: .5; } }
+@media (forced-colors: active) { .lg, .lg-chip { -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid CanvasText; } .lg::before, .lg::after { display: none; } }
+
+/* Nav */
+.lg-nav { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-height); padding: 0 8px 0 22px; max-width: 100%; }
+.lg-nav__mark { font: 600 18px/1 var(--font-display); letter-spacing: -.03em; margin-right: 12px; }
+.lg-nav a { padding: 10px 12px; border-radius: var(--radius-pill); color: inherit; text-decoration: none; font: 500 14px/1 var(--font-display); letter-spacing: -.02em; }
+.lg-nav a:hover { background: var(--glass-chip-fill); }
+
+/* Buttons */
+.lg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: var(--radius-pill); background: var(--solid); color: var(--on-solid); font: 500 14px/1 var(--font-display); letter-spacing: -.02em; text-decoration: none; cursor: pointer; transition: transform .2s ease-out; }
+.lg-btn:active { transform: scale(.97); }
+.lg-btn.lg { background: var(--glass-clear-fill); color: var(--glass-ink); }
+.lg-icon { display: inline-grid; place-items: center; width: 52px; height: 52px; border: 0; padding: 0; cursor: pointer; }
+.lg-icon svg { width: 20px; height: 20px; }
+
+/* Card */
+.lg-card { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-6); min-height: 220px; }
+.lg-card h3 { margin: 0; font: 600 24px/1.2 var(--font-display); letter-spacing: -.02em; }
+.lg-card p { margin: 0; font: 500 13px/1.5 var(--font-jp); color: var(--glass-ink-muted); }
+
+/* Dock */
+.lg-dock { display: inline-flex; align-items: center; gap: 14px; height: var(--control-height); padding: 0 22px; font: 500 14px/1 var(--font-display); letter-spacing: -.02em; }
+.lg-dock__dots { display: inline-flex; gap: 6px; }
+.lg-dock__dots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .35; }
+.lg-dock__dots i[aria-current] { width: 22px; border-radius: 3px; opacity: 1; }
+
+/* Eyebrow, stat, pricing, FAQ */
+.lg-eyebrow { margin: 0; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.lg-eyebrow b { font-weight: 500; color: var(--accent); }
+.lg-stat { display: grid; gap: 6px; padding: var(--space-6); border-radius: var(--radius-card); background: var(--solid); color: var(--on-solid); }
+.lg-stat b { font: 600 72px/1.02 var(--font-display); letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.lg-stat span { font: 500 13px/1.5 var(--font-jp); }
+.lg-price { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-6); border-radius: var(--radius-card); background: var(--ground-raised); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.lg-price.lg { background: var(--glass-regular-fill); color: var(--glass-ink); box-shadow: var(--glass-bevel); }
+.lg-price small { font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.lg-price h3 { margin: 0; font: 600 18px/1.2 var(--font-display); }
+.lg-price b { font: 600 44px/1 var(--font-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.lg-price p { margin: 0; font: 400 14px/1.6 var(--font-jp); }
+.lg-faq { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 16px 18px; border: 0; border-radius: var(--radius-chip); background: var(--ground-raised); color: var(--text); font: 500 15px/1.4 var(--font-jp); text-align: left; cursor: pointer; }
+.lg-faq svg { width: 16px; height: 16px; flex: none; transition: transform .5s cubic-bezier(.2, .9, .2, 1); }
+.lg-faq[aria-expanded="true"] svg { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .lg, .lg::after, .lg-btn, .lg-faq svg { transition: none; } }
