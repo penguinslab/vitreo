@@ -33,7 +33,7 @@ export default defineConfig(({ command }) => ({
   base: './',
   /* in dev, read vitreo from its TypeScript source; the build uses the package's compiled dist */
   // In dev, read the engine from source so edits show without a rebuild.
-  resolve: command === 'serve' ? { alias: [{ find: /^vitreo$/, replacement: fileURLToPath(new URL('../packages/core/src/index.ts', import.meta.url)) }] } : {},
+  resolve: command === 'serve' ? { alias: [{ find: /^@penguinslab\/vitreo$/, replacement: fileURLToPath(new URL('../packages/core/src/index.ts', import.meta.url)) }] } : {},
   build: { outDir: 'dist', emptyOutDir: true, target: 'es2022' },
   plugins: [copyDesignSystem()],
 }));

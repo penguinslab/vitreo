@@ -31,14 +31,14 @@ node <path-to>/liquid-glass/scripts/glass-check.mjs lint src/   # skills/liquid-
 ## Use it yourself
 
 ```bash
-pnpm add vitreo
+pnpm add @penguinslab/vitreo
 ```
 
 **HTML + CSS**
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/vitreo/src/tokens.css">
-<link rel="stylesheet" href="https://unpkg.com/vitreo/src/components.css">
+<link rel="stylesheet" href="https://unpkg.com/@penguinslab/vitreo/src/tokens.css">
+<link rel="stylesheet" href="https://unpkg.com/@penguinslab/vitreo/src/components.css">
 
 <body class="lgp" data-theme="light">
   <nav class="lg lg--clear lg-nav">…</nav>
@@ -51,8 +51,8 @@ pnpm add vitreo
 **Real refraction**
 
 ```js
-import "vitreo/stage.css";
-import { createStage } from "vitreo";
+import "@penguinslab/vitreo/stage.css";
+import { createStage } from "@penguinslab/vitreo";
 
 const stage = createStage(document.querySelector(".hero"));
 stage.addLens(document.querySelector(".hero .lg-card"), { frost: 12 });
@@ -61,8 +61,8 @@ stage.addLens(document.querySelector(".hero .lg-card"), { frost: 12 });
 **React**
 
 ```tsx
-import "vitreo/react/styles.css";
-import { GlassProvider, Segmented, GlassSlider } from "vitreo/react";
+import "@penguinslab/vitreo/react/styles.css";
+import { GlassProvider, Segmented, GlassSlider } from "@penguinslab/vitreo/react";
 ```
 
 Or copy one component and own it: `npx shadcn add https://penguinslab.github.io/vitreo/r/segmented.json`. It brings its dependencies and `styles/vitreo.css`; import that file once from your global CSS (`@import "./styles/vitreo.css";`).
@@ -70,9 +70,9 @@ Or copy one component and own it: `npx shadcn add https://penguinslab.github.io/
 **Small controls without React**
 
 ```js
-import "vitreo/tokens.css";
-import "vitreo/controls.css";
-import { attachGlassSlider, attachGlassSwitch, attachSegmented } from "vitreo";
+import "@penguinslab/vitreo/tokens.css";
+import "@penguinslab/vitreo/controls.css";
+import { attachGlassSlider, attachGlassSwitch, attachSegmented } from "@penguinslab/vitreo";
 ```
 
 The markup each helper expects is at the top of `controls.css`.
@@ -100,17 +100,19 @@ The full spec, with every measured value, is in [`rules.md`](skills/liquid-glass
 
 | Path | What |
 |---|---|
-| `packages/core` | The `vitreo` package: stage, helpers, tokens, CSS. Its build also bundles the React layer into `dist/react`. |
-| `packages/react` | Source of `vitreo/react` and the shadcn registry. |
+| `packages/core` | The `@penguinslab/vitreo` package: stage, helpers, tokens, CSS. Its build also bundles the React layer into `dist/react`. |
+| `packages/react` | Source of `@penguinslab/vitreo/react` and the shadcn registry. |
 | `site` | The demo page (Vite), deployed to GitHub Pages with the registry under `/r/` and the skill under `/skill/`. |
 | `skills/liquid-glass` | The agent skill, rules, tokens and checker. |
 
 ```bash
 pnpm install
-pnpm -r build
+pnpm build
 pnpm -r test
 pnpm dev        # the demo page
 ```
+
+Releases: bump `version` in `packages/core/package.json`, then push a tag `v<version>`. The `release` workflow publishes to npm through Trusted Publishing, so no npm token is stored anywhere.
 
 ## Credits
 

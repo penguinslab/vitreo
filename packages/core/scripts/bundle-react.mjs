@@ -1,4 +1,4 @@
-// Copies the built React layer (packages/react/dist) into dist/react so one package serves "vitreo" and "vitreo/react".
+// Copies the built React layer (packages/react/dist) into dist/react so one package serves "@penguinslab/vitreo" and "@penguinslab/vitreo/react".
 import { cpSync, existsSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

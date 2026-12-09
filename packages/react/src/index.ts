@@ -63,7 +63,7 @@ export { FOCUS_RING } from "./lib/focus-ring";
 export { SEL_ON, SEL_OFF, SEL_PRESSED, SEL_EXPANDED, SEL_PRESSED_FORCE } from "./lib/selected";
 export { offscreenRow } from "./lib/offscreen";
 
-// Engine (also available as "vitreo/react/engine")
+// Engine (also available as "@penguinslab/vitreo/react/engine")
 export * from "./engine";
 
 /** Every component this package ships, for docs and playgrounds. */

@@ -1,9 +1,9 @@
 # vitreo API
 
-One package, three entry points. Full types ship in `node_modules/vitreo/dist/index.d.ts` and `dist/react/index.d.ts`; read them when a prop is unclear.
+One package, three entry points. Full types ship in `node_modules/@penguinslab/vitreo/dist/index.d.ts` and `dist/react/index.d.ts`; read them when a prop is unclear.
 
 ```bash
-pnpm add vitreo            # or npm i vitreo
+pnpm add @penguinslab/vitreo            # or npm i @penguinslab/vitreo
 pnpm add react react-dom motion   # only for vitreo/react
 ```
 
@@ -11,12 +11,12 @@ pnpm add react react-dom motion   # only for vitreo/react
 
 | Import | What it gives you |
 |---|---|
-| `vitreo/tokens.css` | CSS variables for colour (light/dark), type, spacing, radius, shadow, material. Set `data-theme` on an ancestor. |
-| `vitreo/components.css` | `.lg` glass (Regular), `.lg--clear`, `.lg--thin`, `.lg-chip`, `.lg-backdrop`, `.lg-btn`, `.lg-nav`, `.lg-dock`, `.lg-card`, `.lg-icon`, `.lg-eyebrow`, `.lg-stat`, `.lg-price`, `.lg-faq`. Frosted everywhere; reduced transparency / more contrast / forced colours handled. |
-| `vitreo/stage.css` | Rules the WebGL stage needs (`[data-stage="gl"]`, ink made transparent but selectable). Load it with `createStage`. |
-| `vitreo/tokens.json` | The same tokens with usage notes and contrast figures. |
+| `@penguinslab/vitreo/tokens.css` | CSS variables for colour (light/dark), type, spacing, radius, shadow, material. Set `data-theme` on an ancestor. |
+| `@penguinslab/vitreo/components.css` | `.lg` glass (Regular), `.lg--clear`, `.lg--thin`, `.lg-chip`, `.lg-backdrop`, `.lg-btn`, `.lg-nav`, `.lg-dock`, `.lg-card`, `.lg-icon`, `.lg-eyebrow`, `.lg-stat`, `.lg-price`, `.lg-faq`. Frosted everywhere; reduced transparency / more contrast / forced colours handled. |
+| `@penguinslab/vitreo/stage.css` | Rules the WebGL stage needs (`[data-stage="gl"]`, ink made transparent but selectable). Load it with `createStage`. |
+| `@penguinslab/vitreo/tokens.json` | The same tokens with usage notes and contrast figures. |
 
-## Stage (`vitreo`)
+## Stage (`@penguinslab/vitreo`)
 
 Real refraction: one WebGL2 canvas paints a section's backdrop and its text, and every glass element registered on it becomes a lens.
 
@@ -54,15 +54,15 @@ Behaviour helpers (each returns `{ destroy() }`):
 | `attachSegmented(group, { drop?, onSelect })` | The selected segment is a lens that slides and stretches. |
 | `attachSvgRefraction(el, { blur?, saturate?, rim?, scale? })` | Edge refraction for fixed CSS bars (nav, dock). Chromium only; others stay frosted. |
 
-The slider, switch and segmented helpers need `vitreo/controls.css` (classes `gs`, `gsw`, `seg`). The markup each expects is at the top of that file.
+The slider, switch and segmented helpers need `@penguinslab/vitreo/controls.css` (classes `gs`, `gsw`, `seg`). The markup each expects is at the top of that file.
 
 Pure maths (for your own pieces): `SPRING`, `springStep`, `smoothMin`, `sdRoundBox`, `lensParams`, `jellyTarget`, `fixedSteps`.
 
-## React (`vitreo/react`)
+## React (`@penguinslab/vitreo/react`)
 
 ```tsx
-import "vitreo/react/styles.css";       // precompiled, no Tailwind needed (includes a reset)
-// or, in a Tailwind v4 app: @import "vitreo/react/theme.css"; @source "../node_modules/vitreo/dist/react";
+import "@penguinslab/vitreo/react/styles.css";       // precompiled, no Tailwind needed (includes a reset)
+// or, in a Tailwind v4 app: @import "@penguinslab/vitreo/react/theme.css"; @source "../node_modules/@penguinslab/vitreo/dist/react";
 ```
 
 `<GlassProvider>` wraps the app: it detects refraction (HTML-in-Canvas in recent Chromium, CSS blur and rim elsewhere), stores the viewer's glass settings (`vitreo:glass` in localStorage) and sets `data-blur`, `data-wash`, `data-light`, `data-motion` on `<html>`. `useGlass()` reads and changes them. `<GlassStage>` makes `<main>` refractable for floating glass above it (needs a flex column parent with fixed height; `<main>` scrolls).

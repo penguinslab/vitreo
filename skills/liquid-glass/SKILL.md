@@ -13,7 +13,7 @@ Glass looks good only under three conditions: it has colour behind it, it is rar
 
 ## Choose the grade
 
-| You are making | Grade | HTML (`vitreo` CSS) | React (`vitreo/react`) |
+| You are making | Grade | HTML (`@penguinslab/vitreo` CSS) | React (`@penguinslab/vitreo/react`) |
 |---|---|---|---|
 | A card that holds reading text (bento card, product window, pricing) | Regular | `lg lg-card` | `glass-surface` on your element |
 | A floating control ≤ 64px tall (nav, dock, secondary button, icon button, tab bar) | Clear | `lg lg--clear` | `glass` on your element; `<Segmented>`, `<Toggle>`, `<GlassSlider>`, `<MenuButton>` |
@@ -46,9 +46,9 @@ The backdrop is `lg-backdrop` in HTML and `glass-wash` (or `GlassProvider`'s was
 ### Plain HTML
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/vitreo/src/tokens.css">
-<link rel="stylesheet" href="https://unpkg.com/vitreo/src/components.css">
-<link rel="stylesheet" href="https://unpkg.com/vitreo/src/stage.css"> <!-- only with createStage -->
+<link rel="stylesheet" href="https://unpkg.com/@penguinslab/vitreo/src/tokens.css">
+<link rel="stylesheet" href="https://unpkg.com/@penguinslab/vitreo/src/components.css">
+<link rel="stylesheet" href="https://unpkg.com/@penguinslab/vitreo/src/stage.css"> <!-- only with createStage -->
 <body class="lgp" data-theme="light">
   <nav class="lg lg--clear lg-nav">…</nav>
   <section class="lg-backdrop">
@@ -60,7 +60,7 @@ The backdrop is `lg-backdrop` in HTML and `glass-wash` (or `GlassProvider`'s was
 For real refraction, put the section on a stage:
 
 ```js
-import { createStage } from "vitreo";
+import { createStage } from "@penguinslab/vitreo";
 const stage = createStage(document.querySelector(".hero"));
 stage.addLens(document.querySelector(".hero .lg-card"), { frost: 12 });
 ```
@@ -68,8 +68,8 @@ stage.addLens(document.querySelector(".hero .lg-card"), { frost: 12 });
 ### React
 
 ```tsx
-import "vitreo/react/styles.css"; // precompiled, includes a CSS reset; with Tailwind v4 import "vitreo/react/theme.css" instead
-import { GlassProvider, Button, Segmented, Modal } from "vitreo/react";
+import "@penguinslab/vitreo/react/styles.css"; // precompiled, includes a CSS reset; with Tailwind v4 import "@penguinslab/vitreo/react/theme.css" instead
+import { GlassProvider, Button, Segmented, Modal } from "@penguinslab/vitreo/react";
 
 export default function App() {
   return (

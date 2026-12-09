@@ -10,8 +10,8 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: [
-      { find: "vitreo/react/styles.css", replacement: dist("styles.css") },
-      { find: /^vitreo\/react$/, replacement: dist("index.js") },
+      { find: "@penguinslab/vitreo/react/styles.css", replacement: dist("styles.css") },
+      { find: /^@penguinslab\/vitreo\/react$/, replacement: dist("index.js") },
     ],
   },
   server: { port: 5199, strictPort: true },
