@@ -1,7 +1,8 @@
 name: release
-# Publishes @penguinslab/vitreo to npm when a tag like v0.2.0 is pushed.
+# Stages @penguinslab/vitreo on npm when a tag like v0.2.0 is pushed.
 # Uses npm Trusted Publishing (OIDC): no token is stored in the repository.
-# The package's settings on npmjs.com must list this repository and this workflow file as a trusted publisher.
+# The trusted publisher on npmjs.com allows only "npm stage publish", so the version goes live
+# after a maintainer approves it on npmjs.com (or with "npm stage approve <id>") using their 2FA.
 on:
   push:
     tags: ["v*"]
@@ -21,6 +22,7 @@ jobs:
       - run: pnpm -r test
       - name: Check the tag matches the package version
         run: test "v$(node -p "require('./packages/core/package.json').version")" = "$GITHUB_REF_NAME"
-      - name: Publish
+      - name: Stage the release (approve it on npmjs.com to publish)
         working-directory: packages/core
-        run: npm publish --access public --provenance
+        # "stage" needs npm 12; the npm bundled with Node 24 is older.
+        run: pnpm dlx npm@12.2.3 stage publish . --access public --provenance

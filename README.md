@@ -112,7 +112,7 @@ pnpm -r test
 pnpm dev        # the demo page
 ```
 
-Releases: bump `version` in `packages/core/package.json`, then push a tag `v<version>`. The `release` workflow publishes to npm through Trusted Publishing, so no npm token is stored anywhere.
+Releases: bump `version` in `packages/core/package.json`, then push a tag `v<version>`. The `release` workflow stages the version on npm through Trusted Publishing, so no npm token is stored anywhere. A maintainer then approves the staged version on npmjs.com, and only then does it go live.
 
 ## Credits
 
