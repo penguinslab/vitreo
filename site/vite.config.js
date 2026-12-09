@@ -32,7 +32,8 @@ export default defineConfig(({ command }) => ({
   /* relative URLs, so dist/ works under any sub-path (GitHub Pages project sites) */
   base: './',
   /* in dev, read vitreo from its TypeScript source; the build uses the package's compiled dist */
-  resolve: command === 'serve' ? { conditions: ['vitreo-source', 'module', 'browser', 'development|production'] } : {},
+  // In dev, read the engine from source so edits show without a rebuild.
+  resolve: command === 'serve' ? { alias: [{ find: /^vitreo$/, replacement: fileURLToPath(new URL('../packages/core/src/index.ts', import.meta.url)) }] } : {},
   build: { outDir: 'dist', emptyOutDir: true, target: 'es2022' },
   plugins: [copyDesignSystem()],
 }));

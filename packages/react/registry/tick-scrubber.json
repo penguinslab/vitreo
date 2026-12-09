@@ -5,8 +5,8 @@
   "title": "tick-scrubber",
   "dependencies": [],
   "registryDependencies": [
-    "@vitreo/glass-styles",
-    "@vitreo/glass-utils"
+    "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+    "https://penguinslab.github.io/vitreo/r/glass-utils.json"
   ],
   "files": [
     {

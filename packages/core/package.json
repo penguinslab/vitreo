@@ -12,13 +12,13 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "vitreo-source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
     "./tokens.css": "./src/tokens.css",
     "./components.css": "./src/components.css",
     "./stage.css": "./src/stage.css",
+    "./controls.css": "./src/controls.css",
     "./tokens.json": "./src/tokens.json",
     "./package.json": "./package.json",
     "./react": {
@@ -46,8 +46,7 @@
   "devDependencies": {
     "tsup": "^8.5.0",
     "typescript": "^5.9.0",
-    "vitest": "^3.2.0",
-    "@vitreo/react-src": "workspace:*"
+    "vitest": "^3.2.0"
   },
   "keywords": [
     "liquid-glass",

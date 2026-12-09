@@ -7,11 +7,11 @@
     "motion"
   ],
   "registryDependencies": [
-    "@vitreo/button",
-    "@vitreo/glass-provider",
-    "@vitreo/glass-styles",
-    "@vitreo/glass-utils",
-    "@vitreo/stepper"
+    "https://penguinslab.github.io/vitreo/r/button.json",
+    "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+    "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+    "https://penguinslab.github.io/vitreo/r/glass-utils.json",
+    "https://penguinslab.github.io/vitreo/r/stepper.json"
   ],
   "files": [
     {

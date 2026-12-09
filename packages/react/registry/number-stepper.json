@@ -5,9 +5,9 @@
   "title": "number-stepper",
   "dependencies": [],
   "registryDependencies": [
-    "@vitreo/button",
-    "@vitreo/glass-styles",
-    "@vitreo/glass-utils"
+    "https://penguinslab.github.io/vitreo/r/button.json",
+    "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+    "https://penguinslab.github.io/vitreo/r/glass-utils.json"
   ],
   "files": [
     {

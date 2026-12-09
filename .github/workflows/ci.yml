@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm -r build
+      - run: pnpm build
       - run: pnpm -r test
       - run: node skills/liquid-glass/scripts/glass-check.mjs contrast --tokens packages/core/src/tokens.json
       - run: node --test skills/liquid-glass/scripts/glass-check.test.mjs

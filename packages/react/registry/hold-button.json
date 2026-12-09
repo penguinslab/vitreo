@@ -7,10 +7,10 @@
     "motion"
   ],
   "registryDependencies": [
-    "@vitreo/confirm-sheet",
-    "@vitreo/glass-provider",
-    "@vitreo/glass-styles",
-    "@vitreo/glass-utils"
+    "https://penguinslab.github.io/vitreo/r/confirm-sheet.json",
+    "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+    "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+    "https://penguinslab.github.io/vitreo/r/glass-utils.json"
   ],
   "files": [
     {

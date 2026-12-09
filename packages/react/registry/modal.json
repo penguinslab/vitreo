@@ -5,11 +5,11 @@
   "title": "modal",
   "dependencies": [],
   "registryDependencies": [
-    "@vitreo/confirm-sheet",
-    "@vitreo/glass-engine",
-    "@vitreo/glass-provider",
-    "@vitreo/glass-styles",
-    "@vitreo/use-draggable-sheet"
+    "https://penguinslab.github.io/vitreo/r/confirm-sheet.json",
+    "https://penguinslab.github.io/vitreo/r/glass-engine.json",
+    "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+    "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+    "https://penguinslab.github.io/vitreo/r/use-draggable-sheet.json"
   ],
   "files": [
     {

@@ -5,10 +5,10 @@
   "title": "read-state",
   "dependencies": [],
   "registryDependencies": [
-    "@vitreo/button",
-    "@vitreo/empty-state",
-    "@vitreo/glass-styles",
-    "@vitreo/skeleton"
+    "https://penguinslab.github.io/vitreo/r/button.json",
+    "https://penguinslab.github.io/vitreo/r/empty-state.json",
+    "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+    "https://penguinslab.github.io/vitreo/r/skeleton.json"
   ],
   "files": [
     {

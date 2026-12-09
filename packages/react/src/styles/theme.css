@@ -4,7 +4,7 @@
  * Use this file when your app already runs Tailwind v4:
  *   @import "tailwindcss";
  *   @import "vitreo/react/theme.css";
- *   @source "../node_modules/vitreo/react/dist";
+ *   @source "../node_modules/vitreo/dist/react";
  *
  * Without Tailwind, import the precompiled "vitreo/react/styles.css" instead.
  *

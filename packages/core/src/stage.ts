@@ -425,5 +425,6 @@ class StageImpl implements Stage {
  * Lenses are every descendant with `data-lens` (or registered with `addLens`); text to paint is `[data-ink]`.
  */
 export function createStage(el: HTMLElement, options: StageOptions = {}): Stage {
+  if (!(el instanceof HTMLElement)) throw new TypeError('vitreo: createStage needs an element (got ' + (el === null ? 'null' : typeof el) + '). Check the selector.');
   return new StageImpl(el, options);
 }

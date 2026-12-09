@@ -5,9 +5,9 @@
   "title": "thinking-trace",
   "dependencies": [],
   "registryDependencies": [
-    "@vitreo/ai-mark",
-    "@vitreo/button",
-    "@vitreo/glass-styles"
+    "https://penguinslab.github.io/vitreo/r/ai-mark.json",
+    "https://penguinslab.github.io/vitreo/r/button.json",
+    "https://penguinslab.github.io/vitreo/r/glass-styles.json"
   ],
   "files": [
     {

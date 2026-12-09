@@ -6,8 +6,8 @@
 
 Glass is easy to generate and easy to get wrong: glass on glass, glass with nothing behind it, grey text that vanishes over a bright backdrop. vitreo ships the material **and** the judgement:
 
-- **A WebGL2 stage** that paints a section's backdrop and its text, and turns every glass element on it into a lens: edge refraction, chromatic split, rim light, liquid pieces that merge, jelly drag, ripples. It draws only while something moves, and falls back to CSS frosted glass without WebGL2.
-- **40 React components** (segmented control, slider, switch, sheets, menus, date picker, hold-to-confirm, loading states…) with refraction through HTML-in-Canvas where the browser has it.
+- **A WebGL2 stage** that paints a section's backdrop and its text, and turns every glass element on it into a lens: edge refraction, chromatic split, rim light, liquid pieces that merge, jelly drag, ripples. It redraws at full rate only while something moves (a slow backdrop drift runs at 20 fps), and falls back to CSS frosted glass without WebGL2.
+- **40 React components and hooks** (segmented control, slider, switch, sheets, menus, date picker, hold-to-confirm, loading states…) with refraction through HTML-in-Canvas where the browser has it.
 - **Design tokens** for both themes, with measured contrast for every glass fill over every backdrop colour.
 - **An agent skill** with the rules and recipes, and a **checker** (`glass-check.mjs`) that catches the usual mistakes before the agent says it is done.
 
@@ -25,7 +25,7 @@ Glass is easy to generate and easy to get wrong: glass on glass, glass with noth
 Then just ask: *"Build a pricing page with Liquid Glass."* The skill tells the agent which grade of glass goes where, and to run the checker before finishing:
 
 ```bash
-node skills/liquid-glass/scripts/glass-check.mjs lint src/
+node <path-to>/liquid-glass/scripts/glass-check.mjs lint src/   # skills/liquid-glass/ in this repo
 ```
 
 ## Use it yourself
@@ -42,7 +42,7 @@ pnpm add vitreo
 
 <body class="lgp" data-theme="light">
   <nav class="lg lg--clear lg-nav">…</nav>
-  <section class="lg-backdrop">
+  <section class="hero lg-backdrop">
     <article class="lg lg-card"><h3>Glass on colour</h3><div class="lg-chip">A row</div></article>
   </section>
 </body>
@@ -65,7 +65,17 @@ import "vitreo/react/styles.css";
 import { GlassProvider, Segmented, GlassSlider } from "vitreo/react";
 ```
 
-Or copy one component and own it: `npx shadcn add https://penguinslab.github.io/vitreo/r/segmented.json`.
+Or copy one component and own it: `npx shadcn add https://penguinslab.github.io/vitreo/r/segmented.json`. It brings its dependencies and `styles/vitreo.css`; import that file once from your global CSS (`@import "./styles/vitreo.css";`).
+
+**Small controls without React**
+
+```js
+import "vitreo/tokens.css";
+import "vitreo/controls.css";
+import { attachGlassSlider, attachGlassSwitch, attachSegmented } from "vitreo";
+```
+
+The markup each helper expects is at the top of `controls.css`.
 
 ## The rules in one screen
 

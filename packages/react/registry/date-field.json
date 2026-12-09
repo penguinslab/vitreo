@@ -5,10 +5,10 @@
   "title": "date-field",
   "dependencies": [],
   "registryDependencies": [
-    "@vitreo/date-picker",
-    "@vitreo/glass-styles",
-    "@vitreo/glass-utils",
-    "@vitreo/input"
+    "https://penguinslab.github.io/vitreo/r/date-picker.json",
+    "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+    "https://penguinslab.github.io/vitreo/r/glass-utils.json",
+    "https://penguinslab.github.io/vitreo/r/input.json"
   ],
   "files": [
     {

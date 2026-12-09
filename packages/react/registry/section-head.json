@@ -3,12 +3,10 @@
   "name": "section-head",
   "type": "registry:ui",
   "title": "section-head",
-  "dependencies": [
-    "act here"
-  ],
+  "dependencies": [],
   "registryDependencies": [
-    "@vitreo/button",
-    "@vitreo/glass-styles"
+    "https://penguinslab.github.io/vitreo/r/button.json",
+    "https://penguinslab.github.io/vitreo/r/glass-styles.json"
   ],
   "files": [
     {
