@@ -54,6 +54,8 @@ Behaviour helpers (each returns `{ destroy() }`):
 | `attachSegmented(group, { drop?, onSelect })` | The selected segment is a lens that slides and stretches. |
 | `attachSvgRefraction(el, { blur?, saturate?, rim?, scale? })` | Edge refraction for fixed CSS bars (nav, dock). Chromium only; others stay frosted. |
 
+The slider, switch and segmented helpers need `vitreo/controls.css` (classes `gs`, `gsw`, `seg`). The markup each expects is at the top of that file.
+
 Pure maths (for your own pieces): `SPRING`, `springStep`, `smoothMin`, `sdRoundBox`, `lensParams`, `jellyTarget`, `fixedSteps`.
 
 ## React (`vitreo/react`)
@@ -99,4 +101,4 @@ Each component is also a registry item, so it can be copied into a project and e
 npx shadcn add https://penguinslab.github.io/vitreo/r/segmented.json
 ```
 
-Map the namespace once in `components.json`: `"registries": { "@vitreo": "https://penguinslab.github.io/vitreo/r/{name}.json" }`.
+Dependencies between items are full URLs, so no `components.json` setup is needed. Every item also brings `styles/vitreo.css`; import it once from the global CSS.

@@ -9,7 +9,7 @@ Glass looks good only under three conditions: it has colour behind it, it is rar
 
 ## The one rule
 
-**Glass is a layer, never a ground.** Content sits on the opaque `ground`. Colour comes from a backdrop (a mesh of two to four colours, or a photo with a scrim). Glass floats above both. A section with nothing colourful behind it gets no glass: use `ground-raised`.
+**Glass is a layer, never a ground.** Content sits on the opaque `ground`. Colour comes from a backdrop (a mesh of two to four colours, or a photo with a scrim). Glass floats above both. A section with nothing colourful behind it gets no glass: put it on a raised surface (`var(--ground-raised)`).
 
 ## Choose the grade
 
@@ -20,7 +20,7 @@ Glass looks good only under three conditions: it has colour behind it, it is rar
 | A sheet, menu, dialog | Regular (dense) | `lg lg-card` | `<Modal>`, `<GrabSheet>`, `<ConfirmSheet>`, `<Select>` |
 | A row inside a Regular card | Chip | `lg-chip` | `<ListRow>` inside a `.ui-group` |
 | A decorative lens with nothing to read | Thin | `lg lg--thin` | — |
-| Anything else (forms, long text, tables, step cards, stats, FAQ) | No glass | `ground-raised` / `ground-sunken` | `<Card>` |
+| Anything else (forms, long text, tables, step cards, stats, FAQ) | No glass | a surface painted with `var(--ground-raised)` / `var(--ground-sunken)` | `<Card>` |
 
 The backdrop is `lg-backdrop` in HTML and `glass-wash` (or `GlassProvider`'s wash) in React.
 
@@ -74,7 +74,7 @@ import { GlassProvider, Button, Segmented, Modal } from "vitreo/react";
 export default function App() {
   return (
     <GlassProvider>
-      <div className="glass-wash min-h-dvh">…</div>
+      <div className="glass-wash" style={{ minHeight: "100dvh" }}>…</div>
     </GlassProvider>
   );
 }
@@ -82,7 +82,7 @@ export default function App() {
 
 React components take `react`, `react-dom` and `motion` as peer dependencies. Dark is the default; set `data-theme="light"` on `<html>` for light.
 
-Or copy single components with shadcn: `npx shadcn add <registry-url>/r/<name>.json`.
+Or copy single components with shadcn: `npx shadcn add https://penguinslab.github.io/vitreo/r/<name>.json`, then import the `styles/vitreo.css` it adds once from the global CSS.
 
 See `references/api.md` for every component and option.
 

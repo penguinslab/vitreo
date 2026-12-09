@@ -189,8 +189,8 @@ function App() {
                 <Tag tone="accent">Accent</Tag>
                 <AiMark />
               </div>
-              <Alert kind="overdue" message="2 tasks are overdue" />
-              <Alert kind="stale" message="No data for 3 days" />
+              <Alert kind="danger" message="2 tasks are overdue" />
+              <Alert kind="warning" message="No data for 3 days" />
             </Card>
           </div>
 

@@ -5,8 +5,8 @@
   "title": "use-draggable-sheet",
   "dependencies": [],
   "registryDependencies": [
-    "@vitreo/glass-engine",
-    "@vitreo/glass-styles"
+    "https://penguinslab.github.io/vitreo/r/glass-engine.json",
+    "https://penguinslab.github.io/vitreo/r/glass-styles.json"
   ],
   "files": [
     {

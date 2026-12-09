@@ -7,9 +7,9 @@
     "motion"
   ],
   "registryDependencies": [
-    "@vitreo/glass-engine",
-    "@vitreo/glass-provider",
-    "@vitreo/glass-styles"
+    "https://penguinslab.github.io/vitreo/r/glass-engine.json",
+    "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+    "https://penguinslab.github.io/vitreo/r/glass-styles.json"
   ],
   "files": [
     {

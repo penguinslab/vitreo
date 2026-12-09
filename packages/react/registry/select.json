@@ -5,10 +5,10 @@
   "title": "select",
   "dependencies": [],
   "registryDependencies": [
-    "@vitreo/glass-styles",
-    "@vitreo/glass-utils",
-    "@vitreo/input",
-    "@vitreo/menu-button"
+    "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+    "https://penguinslab.github.io/vitreo/r/glass-utils.json",
+    "https://penguinslab.github.io/vitreo/r/input.json",
+    "https://penguinslab.github.io/vitreo/r/menu-button.json"
   ],
   "files": [
     {

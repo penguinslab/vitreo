@@ -5,7 +5,7 @@
   "title": "card",
   "dependencies": [],
   "registryDependencies": [
-    "@vitreo/glass-styles"
+    "https://penguinslab.github.io/vitreo/r/glass-styles.json"
   ],
   "files": [
     {
