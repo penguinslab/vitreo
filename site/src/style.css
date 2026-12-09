@@ -388,4 +388,5 @@ h1, h2, h3, p { margin: 0; }
 .use__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .btn--line { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 55%, transparent); }
 :lang(ja) .h1 { word-break: auto-phrase; text-wrap: balance; }
+:lang(ja) :is(h2, h3, p, li, figcaption) { word-break: auto-phrase; text-wrap: pretty; }
 @media (max-width: 600px) { .code pre { padding: 48px 18px 16px; } }
