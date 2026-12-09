@@ -22,6 +22,10 @@ jobs:
       - run: pnpm -r test
       - name: Check the tag matches the package version
         run: test "v$(node -p "require('./packages/core/package.json').version")" = "$GITHUB_REF_NAME"
+      - name: Check the package that would go to npm
+        run: node scripts/release-check.mjs --release
+        env:
+          VITREO_DENYLIST: ${{ secrets.VITREO_DENYLIST }}
       - name: Stage the release (approve it on npmjs.com to publish)
         working-directory: packages/core
         # "stage" needs npm 12; the npm bundled with Node 24 is older.

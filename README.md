@@ -112,7 +112,7 @@ pnpm -r test
 pnpm dev        # the demo page
 ```
 
-Releases: bump `version` in `packages/core/package.json`, then push a tag `v<version>`. The `release` workflow stages the version on npm through Trusted Publishing, so no npm token is stored anywhere. A maintainer then approves the staged version on npmjs.com, and only then does it go live.
+Releases: bump `version` in `packages/core/package.json`, then push a tag `v<version>`. Before anything is staged, `scripts/release-check.mjs` packs the package and checks it: only expected files, no secrets, home paths, email addresses or denylisted words (the `VITREO_DENYLIST` repository secret), every export resolves, it installs into an empty project and its types compile, and the version is new. The same check runs on every pull request, and its report (with the files changed since the latest version) is in the run's summary. The `release` workflow then stages the version on npm through Trusted Publishing, so no npm token is stored anywhere. A maintainer then approves the staged version on npmjs.com, and only then does it go live.
 
 ## Credits
 
