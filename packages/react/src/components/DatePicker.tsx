@@ -333,7 +333,7 @@ export function DatePicker({ selected, onSelect, onClose, marked, markLabel: mar
               <span className="flex items-center gap-1">
                 {marked && (
                   <>
-                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
+                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent-text" />
                     {markLabel}
                   </>
                 )}
@@ -407,7 +407,7 @@ function Cell({
     >
       {label}
       {hasRecord && !isSelected && !disabled && (
-        <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent" />
+        <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent-text" />
       )}
     </button>
   );
