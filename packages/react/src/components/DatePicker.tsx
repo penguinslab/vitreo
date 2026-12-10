@@ -196,7 +196,15 @@ export function DatePicker({ selected, onSelect, onClose, marked, markLabel = "H
       // Phones: align to the host's left edge. sm and up: centre on the host. Keep 16px from the viewport edges.
       const want = vw >= 640 ? box.left + box.width / 2 - w / 2 : box.left;
       const left = Math.max(16, Math.min(want, vw - 16 - w));
-      const navTop = vh - 16;
+      // Keep clear of whatever the app pins to the bottom (a tab bar): `--vitreo-bottom-inset` on :root, resolved by a
+      // probe so calc() and env(safe-area-inset-bottom) work. Unset = 0.
+      const probe = document.createElement("div");
+      probe.style.position = "fixed";
+      probe.style.bottom = "var(--vitreo-bottom-inset, 0px)";
+      document.body.appendChild(probe);
+      const inset = parseFloat(getComputedStyle(probe).bottom) || 0;
+      probe.remove();
+      const navTop = vh - inset - 16;
       const below = at.top + 8;
       const up = box.top - 8 - h;
       const openUp = below + h > navTop && up >= 16;

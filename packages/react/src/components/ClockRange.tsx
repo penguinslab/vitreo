@@ -70,12 +70,35 @@ export type ClockRangeProps = {
   centerNote?: string;
   /** Accessible name ("Quiet hours"). */
   label: string;
+  /** Class of the range arc (a stroke colour such as `stroke-accent`). */
+  arcClassName?: string;
+  /** Length label for the centre when `center` is not given. Defaults to `durationLabel` ("7h 10m"). */
+  formatDuration?: (minutes: number) => string;
+  /**
+   * Accessible description of the range. Receives the times already formatted as "HH:MM".
+   * Defaults to "Label: 23:40 to 06:50 (target 23:00–07:00)".
+   */
+  describe?: (label: string, start: string, end: string, target?: { start: string; end: string }) => string;
 };
 
-export function ClockRange({ start, end, target, center, centerNote, label }: ClockRangeProps) {
+function describeRange(label: string, start: string, end: string, target?: { start: string; end: string }): string {
+  return `${label}: ${start} to ${end}${target ? ` (target ${target.start}–${target.end})` : ""}`;
+}
+
+export function ClockRange({
+  start,
+  end,
+  target,
+  center,
+  centerNote,
+  label,
+  arcClassName = "stroke-accent",
+  formatDuration = durationLabel,
+  describe = describeRange,
+}: ClockRangeProps) {
   const span = (((end - start) % 1440) + 1440) % 1440;
-  const mainText = center ?? durationLabel(span);
-  const desc = `${label}: ${fmt(start)} to ${fmt(end)}${target ? ` (target ${fmt(target.start)}–${fmt(target.end)})` : ""}`;
+  const mainText = center ?? formatDuration(span);
+  const desc = describe(label, fmt(start), fmt(end), target ? { start: fmt(target.start), end: fmt(target.end) } : undefined);
 
   return (
     <figure className="m-0 inline-flex flex-col items-center">
@@ -104,7 +127,7 @@ export function ClockRange({ start, end, target, center, centerNote, label }: Cl
         {target && (
           <path d={arcPath(target.start, target.end, R)} fill="none" strokeWidth={10} strokeLinecap="round" className="stroke-fill-strong" />
         )}
-        <path d={arcPath(start, end, R)} fill="none" strokeWidth={6} strokeLinecap="round" className="stroke-accent" />
+        <path d={arcPath(start, end, R)} fill="none" strokeWidth={6} strokeLinecap="round" className={arcClassName} />
         <text x={C} y={C - 2} textAnchor="middle" className="fill-fg font-data text-body-lg font-semibold">
           {mainText}
         </text>

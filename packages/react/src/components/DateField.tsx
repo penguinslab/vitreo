@@ -38,6 +38,7 @@ export function DateField({
   placeholder = "Choose date",
   disabled,
   locale,
+  formatDate,
   pickerLabels,
   className = "",
   buttonClassName,
@@ -53,11 +54,14 @@ export function DateField({
   placeholder?: string;
   disabled?: boolean;
   locale?: string;
+  /** Own date text instead of `Intl` (`short` = the narrow form shown in the field). Overrides `locale` for the field. */
+  formatDate?: (date: string, short: boolean) => string;
   pickerLabels?: Partial<DatePickerLabels>;
   className?: string;
   buttonClassName?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const show = (date: string, short: boolean) => (formatDate ? formatDate(date, short) : formatFieldDate(date, short, locale));
   const btn = useRef<HTMLButtonElement>(null);
   return (
     <div className={`relative ${className}`}>
@@ -69,12 +73,12 @@ export function DateField({
         disabled={disabled}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={`${label}: ${value ? formatFieldDate(value, false, locale) : placeholder}`}
+        aria-label={`${label}: ${value ? show(value, false) : placeholder}`}
         onClick={() => setOpen((v) => !v)}
         className={`${buttonClassName ?? FIELD_BUTTON_CLASS} ${FOCUS_RING}`}
       >
         <span className={`min-w-0 flex-1 truncate font-data ${value ? "" : "text-fg-3"}`}>
-          {value ? formatFieldDate(value, true, locale) : placeholder}
+          {value ? show(value, true) : placeholder}
         </span>
         <svg
           aria-hidden
