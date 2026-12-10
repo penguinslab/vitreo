@@ -1,5 +1,7 @@
 "use client";
 
+import { enText, useText } from "../providers/text";
+
 /**
  * A 24-hour dial with an arc for "from when to when" (read only; no dragging).
  *
@@ -56,7 +58,7 @@ function fmt(min: number): string {
 
 /** Duration label: 430 → "7h 10m", 420 → "7h". */
 export function durationLabel(span: number): string {
-  return `${Math.floor(span / 60)}h${span % 60 ? ` ${span % 60}m` : ""}`;
+  return enText.duration(span);
 }
 
 export type ClockRangeProps = {
@@ -72,7 +74,7 @@ export type ClockRangeProps = {
   label: string;
   /** Class of the range arc (a stroke colour such as `stroke-accent`). */
   arcClassName?: string;
-  /** Length label for the centre when `center` is not given. Defaults to `durationLabel` ("7h 10m"). */
+  /** Length label for the centre when `center` is not given. Defaults to the dictionary (`TextProvider`); in English, `durationLabel` ("7h 10m"). */
   formatDuration?: (minutes: number) => string;
   /**
    * Accessible description of the range. Receives the times already formatted as "HH:MM".
@@ -80,10 +82,6 @@ export type ClockRangeProps = {
    */
   describe?: (label: string, start: string, end: string, target?: { start: string; end: string }) => string;
 };
-
-function describeRange(label: string, start: string, end: string, target?: { start: string; end: string }): string {
-  return `${label}: ${start} to ${end}${target ? ` (target ${target.start}–${target.end})` : ""}`;
-}
 
 export function ClockRange({
   start,
@@ -93,9 +91,12 @@ export function ClockRange({
   centerNote,
   label,
   arcClassName = "stroke-accent",
-  formatDuration = durationLabel,
-  describe = describeRange,
+  formatDuration: formatDurationProp,
+  describe: describeProp,
 }: ClockRangeProps) {
+  const t = useText();
+  const formatDuration = formatDurationProp ?? t.duration;
+  const describe = describeProp ?? t.clockRange;
   const span = (((end - start) % 1440) + 1440) % 1440;
   const mainText = center ?? formatDuration(span);
   const desc = describe(label, fmt(start), fmt(end), target ? { start: fmt(target.start), end: fmt(target.end) } : undefined);

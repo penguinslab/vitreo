@@ -86,6 +86,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "src/providers/text.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "src/providers/useExitGhost.ts",
           "type": "registry:ui"
         }
@@ -158,6 +162,7 @@
       "title": "clock-range",
       "dependencies": [],
       "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
         "https://penguinslab.github.io/vitreo/r/glass-styles.json"
       ],
       "files": [
@@ -193,6 +198,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://penguinslab.github.io/vitreo/r/date-picker.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
         "https://penguinslab.github.io/vitreo/r/glass-styles.json",
         "https://penguinslab.github.io/vitreo/r/glass-utils.json",
         "https://penguinslab.github.io/vitreo/r/input.json"
@@ -283,6 +289,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://penguinslab.github.io/vitreo/r/button.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
         "https://penguinslab.github.io/vitreo/r/glass-styles.json"
       ],
       "files": [
@@ -388,6 +395,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://penguinslab.github.io/vitreo/r/button.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
         "https://penguinslab.github.io/vitreo/r/glass-styles.json",
         "https://penguinslab.github.io/vitreo/r/glass-utils.json"
       ],
@@ -406,6 +414,7 @@
       "registryDependencies": [
         "https://penguinslab.github.io/vitreo/r/button.json",
         "https://penguinslab.github.io/vitreo/r/empty-state.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
         "https://penguinslab.github.io/vitreo/r/glass-styles.json",
         "https://penguinslab.github.io/vitreo/r/skeleton.json"
       ],
@@ -456,6 +465,7 @@
       "title": "select",
       "dependencies": [],
       "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
         "https://penguinslab.github.io/vitreo/r/glass-styles.json",
         "https://penguinslab.github.io/vitreo/r/glass-utils.json",
         "https://penguinslab.github.io/vitreo/r/input.json",
@@ -474,6 +484,7 @@
       "title": "skeleton",
       "dependencies": [],
       "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
         "https://penguinslab.github.io/vitreo/r/glass-styles.json"
       ],
       "files": [
@@ -489,6 +500,7 @@
       "title": "stat",
       "dependencies": [],
       "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
         "https://penguinslab.github.io/vitreo/r/glass-styles.json"
       ],
       "files": [
@@ -537,6 +549,7 @@
       "registryDependencies": [
         "https://penguinslab.github.io/vitreo/r/ai-mark.json",
         "https://penguinslab.github.io/vitreo/r/button.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
         "https://penguinslab.github.io/vitreo/r/glass-styles.json"
       ],
       "files": [
@@ -552,6 +565,7 @@
       "title": "tick-scrubber",
       "dependencies": [],
       "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
         "https://penguinslab.github.io/vitreo/r/glass-styles.json",
         "https://penguinslab.github.io/vitreo/r/glass-utils.json"
       ],

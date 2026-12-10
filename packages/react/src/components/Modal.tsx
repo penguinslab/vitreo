@@ -6,6 +6,7 @@ import { useDraggableSheet } from "./useDraggableSheet";
 import { ConfirmSheet } from "./ConfirmSheet";
 import Float from "../providers/Float";
 import { useExitGhost } from "../providers/useExitGhost";
+import { useText } from "../providers/text";
 
 // Shared shell for modal overlays.
 // - escClose defaults to false (opt in)
@@ -32,12 +33,6 @@ export type ModalDataAttributes = Record<`data-${string}`, string>;
 
 /** Text of the "discard changes?" confirmation. */
 export type DiscardCopy = { title: string; message: string; confirm: string; cancel: string };
-const DEFAULT_DISCARD: DiscardCopy = {
-  title: "Discard changes?",
-  message: "Anything you haven't saved will be lost.",
-  confirm: "Discard",
-  cancel: "Keep editing",
-};
 
 function dialogAttrs(dialog: ModalDialog | undefined) {
   if (!dialog) return {};
@@ -129,7 +124,8 @@ export function Modal({
   children,
 }: ModalProps) {
   const isSheet = variant === "sheet";
-  const copy = { ...DEFAULT_DISCARD, ...discardCopy };
+  const t = useText();
+  const copy = { ...t.discard, ...discardCopy };
   // The sheet surface is owned by Modal: glass + floating radius, floating 8px from the edges on mobile.
   // className only decides width, height and padding.
   const panelClassName = isSheet ? `${SHEET_SURFACE} ${className}` : className;

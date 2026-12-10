@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { Button } from "./Button";
+import { useText } from "../providers/text";
 
 /**
  * Non-pressable rows for inside a list surface (`ui-group`): empty, loading and failed.
@@ -31,7 +32,9 @@ function SkeletonLine() {
 }
 
 /** Placeholder rows to put inside a `ui-group` (part of the list is loading). Announced once (by the first row). */
-export function GroupSkeletonRows({ count = 2, label = "Loading" }: { count?: number; label?: string }) {
+export function GroupSkeletonRows({ count = 2, label: labelProp }: { count?: number; label?: string }) {
+  const t = useText();
+  const label = labelProp ?? t.loading;
   return (
     <>
       {Array.from({ length: count }, (_, i) => (
@@ -45,7 +48,9 @@ export function GroupSkeletonRows({ count = 2, label = "Loading" }: { count?: nu
 }
 
 /** A whole `ui-group` of placeholder rows (the entire list is loading). Announced once via `role="status"`. */
-export function GroupSkeleton({ count = 3, label = "Loading" }: { count?: number; label?: string }) {
+export function GroupSkeleton({ count = 3, label: labelProp }: { count?: number; label?: string }) {
+  const t = useText();
+  const label = labelProp ?? t.loading;
   return (
     // Only rows directly under `ui-group` (its children are position: relative, so sr-only text would take a line).
     <div role="status">
@@ -69,8 +74,8 @@ export function GroupFailed({
   what,
   onRetry,
   message,
-  retryLabel = "Try again",
-  retryingLabel = "Loading…",
+  retryLabel: retryLabelProp,
+  retryingLabel: retryingLabelProp,
 }: {
   /** What failed to load ("tasks"). Used by the default message. */
   what: string;
@@ -80,6 +85,9 @@ export function GroupFailed({
   retryLabel?: string;
   retryingLabel?: string;
 }) {
+  const t = useText();
+  const retryLabel = retryLabelProp ?? t.retry;
+  const retryingLabel = retryingLabelProp ?? t.loadingEllipsis;
   const [busy, setBusy] = useState(false);
   const retry = async () => {
     if (busy) return;
@@ -94,7 +102,7 @@ export function GroupFailed({
   };
   return (
     <div role="alert" className="flex min-h-[52px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2">
-      <span className="min-w-0 flex-1 text-body text-danger-on-tint">{message ?? `Couldn't load ${what}`}</span>
+      <span className="min-w-0 flex-1 text-body text-danger-on-tint">{message ?? t.groupFailed(what)}</span>
       <Button variant="secondary" size="sm" disabled={busy} onClick={() => void retry()} className="min-h-11 shrink-0 rounded-full! px-4!">
         {busy ? retryingLabel : retryLabel}
       </Button>

@@ -12,6 +12,7 @@
 import { useCallback, useId, useState } from "react";
 import { AiMark } from "./AiMark";
 import { Button } from "./Button";
+import { enText, useText, type VitreoText } from "../providers/text";
 
 export type TraceState = "active" | "done" | "failed";
 export type TraceStep = { id: string; label: string; detail?: string; state: TraceState };
@@ -45,10 +46,10 @@ export function useTrace() {
 }
 
 /** The folded one-liner. A failure is mentioned first. */
-export function foldedSummary(steps: TraceStep[]): string {
+export function foldedSummary(steps: TraceStep[], text: Pick<VitreoText, "traceStopped" | "traceFinished"> = enText): string {
   const failed = steps.find((s) => s.state === "failed");
-  if (failed) return `Stopped at “${failed.label}”`;
-  return `Finished in ${steps.length} ${steps.length === 1 ? "step" : "steps"}`;
+  if (failed) return text.traceStopped(failed.label);
+  return text.traceFinished(steps.length);
 }
 
 function Mark({ state }: { state: TraceState }) {
@@ -72,13 +73,11 @@ function Mark({ state }: { state: TraceState }) {
   );
 }
 
-const STATE_TEXT: Record<TraceState, string> = { active: "running", done: "done", failed: "failed" };
-
 export function ThinkingTrace({
   steps,
   running,
-  workingLabel = "Working",
-  summary = foldedSummary,
+  workingLabel: workingProp,
+  summary: summaryProp,
 }: {
   steps: TraceStep[];
   running: boolean;
@@ -86,6 +85,9 @@ export function ThinkingTrace({
   /** Override the folded one-liner (e.g. for localisation). */
   summary?: (steps: TraceStep[]) => string;
 }) {
+  const t = useText();
+  const workingLabel = workingProp ?? t.traceWorking;
+  const summary = summaryProp ?? ((s: TraceStep[]) => foldedSummary(s, t));
   const [open, setOpen] = useState(false);
   const listId = useId();
   if (steps.length === 0) return null;
@@ -133,7 +135,7 @@ export function ThinkingTrace({
               {/* Failure is told by the ✕ (a 3:1 graphic) and the spoken state; red text on bg-fill fails AA. */}
               <span className="text-fg">{s.label}</span>
               {s.detail && <span className="font-data text-fg-2">{s.detail}</span>}
-              <span className="sr-only"> ({STATE_TEXT[s.state]})</span>
+              <span className="sr-only"> ({t.traceState[s.state]})</span>
             </li>
           ))}
         </ol>

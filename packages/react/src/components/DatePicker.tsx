@@ -6,6 +6,7 @@ import { Stepper } from "./Stepper";
 import { Button } from "./Button";
 import Float from "../providers/Float";
 import { FOCUS_RING } from "../lib/focus-ring";
+import { useText } from "../providers/text";
 
 export interface DatePickerProps {
   /** Selected date, YYYY-MM-DD ("" for none). */
@@ -26,6 +27,7 @@ export interface DatePickerProps {
   labels?: Partial<DatePickerLabels>;
 }
 
+/** Text of the picker. Defaults come from the dictionary (`TextProvider`). */
 export interface DatePickerLabels {
   dialog: string;
   today: string;
@@ -37,20 +39,8 @@ export interface DatePickerLabels {
   nextYear: string;
   prevYears: string;
   nextYears: string;
+  markLabel: string;
 }
-
-const DEFAULT_LABELS: DatePickerLabels = {
-  dialog: "Choose date",
-  today: "Today",
-  noDate: "No date",
-  switchUnit: "change view",
-  prevMonth: "Previous month",
-  nextMonth: "Next month",
-  prevYear: "Previous year",
-  nextYear: "Next year",
-  prevYears: "Previous 12 years",
-  nextYears: "Next 12 years",
-};
 
 type Mode = "days" | "months" | "years";
 
@@ -77,8 +67,11 @@ export function todayLocal(now = new Date()): string {
  * Positioned with `position: fixed` from an anchor left in place, so it lands in the same spot whether or not a
  * `GlassStage` portals it to the body.
  */
-export function DatePicker({ selected, onSelect, onClose, marked, markLabel = "Has data", max, onClear, locale, labels }: DatePickerProps) {
-  const L = { ...DEFAULT_LABELS, ...labels };
+export function DatePicker({ selected, onSelect, onClose, marked, markLabel: markLabelProp, max, onClear, locale: localeProp, labels }: DatePickerProps) {
+  const t = useText();
+  const L = { ...t.datePicker, ...labels };
+  const markLabel = markLabelProp ?? L.markLabel;
+  const locale = localeProp ?? t.locale;
   // Opened from an empty field: show the current month (no cell is marked selected).
   const [sy, sm] = (selected || todayLocal()).split("-").map(Number);
   const [{ year, month }, setYM] = useState(() => ({ year: sy, month: sm }));

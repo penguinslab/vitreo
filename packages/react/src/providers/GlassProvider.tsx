@@ -24,6 +24,7 @@ import {
 import { registerLens, unregisterLens, useCanvasApi } from "./lens-registry";
 import { installGlassPress } from "../engine/glass-press";
 import { installPressOrigin } from "../engine/motion";
+import { TextProvider, type VitreoText } from "./text";
 
 /**
  * Provides the glass settings (refraction, highlight, blur, motion, wash). **Mount once, always** (at the app root).
@@ -116,8 +117,11 @@ function subscribeReducedTransparency(f: () => void) {
 export function GlassProvider({
   children,
   storageKey: key = GLASS_STORAGE_KEY,
+  text,
 }: {
   children: ReactNode;
+  /** Default text of the components (e.g. `jaText`). Same as wrapping the app in `<TextProvider text>`. */
+  text?: Partial<VitreoText>;
   /**
    * localStorage key for the settings. Pass the same key to `glassBootstrapScript(key)` so the first paint matches.
    * Use it to keep settings an app saved under its own key before it moved to vitreo.
@@ -179,7 +183,9 @@ export function GlassProvider({
 
   return (
     <GlassContext.Provider value={value}>
-      <MotionConfig reducedMotion={settings.motion === "reduced" ? "always" : "user"}>{children}</MotionConfig>
+      <MotionConfig reducedMotion={settings.motion === "reduced" ? "always" : "user"}>
+        <TextProvider text={text}>{children}</TextProvider>
+      </MotionConfig>
     </GlassContext.Provider>
   );
 }

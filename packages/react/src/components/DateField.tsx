@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { DatePicker, type DatePickerLabels } from "./DatePicker";
 import { FOCUS_RING } from "../lib/focus-ring";
 import { FIELD_BUTTON_CLASS } from "./Input";
+import { useText } from "../providers/text";
 
 /**
  * 2026-11-09 → a localized long date. Read as a wall-clock date (no timezone shift).
@@ -35,7 +36,7 @@ export function DateField({
   id,
   clearable,
   max,
-  placeholder = "Choose date",
+  placeholder: placeholderProp,
   disabled,
   locale,
   formatDate,
@@ -60,8 +61,13 @@ export function DateField({
   className?: string;
   buttonClassName?: string;
 }) {
+  const t = useText();
   const [open, setOpen] = useState(false);
-  const show = (date: string, short: boolean) => (formatDate ? formatDate(date, short) : formatFieldDate(date, short, locale));
+  const placeholder = placeholderProp ?? t.chooseDate;
+  const loc = locale ?? t.locale;
+  // An explicit locale beats the dictionary's own formatter.
+  const fmt = formatDate ?? (locale ? undefined : t.formatDate);
+  const show = (date: string, short: boolean) => (fmt ? fmt(date, short) : formatFieldDate(date, short, loc));
   const btn = useRef<HTMLButtonElement>(null);
   return (
     <div className={`relative ${className}`}>
@@ -104,7 +110,7 @@ export function DateField({
             btn.current?.focus();
           }}
           max={max}
-          locale={locale}
+          locale={loc}
           labels={pickerLabels}
           onClear={clearable && value ? () => onChange("") : undefined}
         />

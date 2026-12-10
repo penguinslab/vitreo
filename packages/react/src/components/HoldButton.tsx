@@ -6,6 +6,7 @@ import { useReducedMotionConfig } from "motion/react";
 import { usePressLens } from "../providers/GlassProvider";
 import { ConfirmSheet } from "./ConfirmSheet";
 import { FOCUS_RING } from "../lib/focus-ring";
+import { useText } from "../providers/text";
 
 /** Time to hold before it confirms (ms). */
 export const HOLD_MS = 1400;
@@ -50,10 +51,10 @@ export function HoldButton({
   hint,
   onShortPress,
   shortPressHint,
-  confirmTitle = "Are you sure?",
+  confirmTitle: confirmTitleProp,
   confirmLabel,
   cancelLabel,
-  holdSuffix = "(press and hold to confirm)",
+  holdSuffix: holdSuffixProp,
   bare = false,
   ariaLabel,
   className = "",
@@ -85,6 +86,9 @@ export function HoldButton({
   ariaLabel?: string;
   className?: string;
 }) {
+  const t = useText();
+  const confirmTitle = confirmTitleProp ?? t.confirmTitle;
+  const holdSuffix = holdSuffixProp ?? t.holdSuffix;
   const btn = useRef<HTMLButtonElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const tipBar = useRef<HTMLSpanElement>(null);
@@ -161,7 +165,7 @@ export function HoldButton({
       const now = Date.now();
       if (now - lastHintAt > HINT_GAP_MS) {
         lastHintAt = now;
-        onShortPress(shortPressHint ?? `Press and hold for ${holdMs / 1000} seconds`);
+        onShortPress(shortPressHint ?? t.holdHint(holdMs / 1000));
       }
     }
     stop();
@@ -268,7 +272,7 @@ export function HoldButton({
         <ConfirmSheet
           title={confirmTitle}
           message={hint}
-          confirmLabel={confirmLabel ?? (typeof children === "string" ? children : "Confirm")}
+          confirmLabel={confirmLabel ?? (typeof children === "string" ? children : t.confirm)}
           cancelLabel={cancelLabel}
           tone={variant === "danger" ? "danger" : "default"}
           onConfirm={() => {

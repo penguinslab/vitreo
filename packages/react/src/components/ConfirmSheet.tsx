@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { motion, useReducedMotionConfig } from "motion/react";
 import { morphFromRect, pressedRect } from "../engine/motion";
 import { useExitGhost } from "../providers/useExitGhost";
+import { useText } from "../providers/text";
 
 /**
  * Confirmation for destructive actions: **a centred glass alert** (short yes/no questions belong in the centre).
@@ -58,9 +59,11 @@ export function ConfirmSheet({
   zClassName = "z-[200]",
   tone = "danger",
   confirmed = false,
-  cancelLabel = "Cancel",
+  cancelLabel: cancelLabelProp,
   busyNote,
 }: ConfirmSheetProps) {
+  const t = useText();
+  const cancelLabel = cancelLabelProp ?? t.cancel;
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -188,7 +191,7 @@ export function ConfirmSheet({
             together with their text). No `aria-busy` on an ancestor: it suppresses live announcements.
           */}
           <p role="status" aria-live="polite" className="text-body text-fg-2 mt-2 empty:hidden">
-            {busy ? (busyNote ?? `${busyLabel ?? confirmLabel}. This can't be closed until it finishes.`) : ""}
+            {busy ? (busyNote ?? t.busyNote(busyLabel ?? confirmLabel)) : ""}
           </p>
           <p role="alert" className="text-body text-danger mt-2 empty:hidden">
             {!busy && error ? error : ""}
