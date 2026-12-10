@@ -7,6 +7,8 @@ import { enText, useText } from "../providers/text";
  *
  * Why a circle and not a bar: ranges that cross midnight split a horizontal time axis into two pieces. On a circle
  * it stays one arc, and overlaying a target band shows the drift as an angle at a glance.
+ *
+ * Reference: Bencho "Range dial" (https://bencho.dev/blocks/sleep, MIT): the tick ring and the band between two points.
  */
 
 const SIZE = 160;

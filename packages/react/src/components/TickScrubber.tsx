@@ -6,6 +6,8 @@
  *
  * Not a replacement for a number field: values outside the range or fine values go in a field. This is for setting
  * "about this much" in one gesture. Put it next to a number field that shares the same state.
+ *
+ * Reference: Bencho "Progress ticks" (https://bencho.dev/blocks/progress, MIT).
  */
 
 import { useRef, useState } from "react";

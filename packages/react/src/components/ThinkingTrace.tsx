@@ -7,6 +7,8 @@
  * "progressing" without words, and the step where it failed stays visible (marked ✕).
  *
  * Prefixed with `AiMark`, since this is a record of AI work.
+ *
+ * Reference: Bencho "Thinking" (https://bencho.dev/blocks/thinking, MIT).
  */
 
 import { useCallback, useId, useState } from "react";

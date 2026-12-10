@@ -5,3 +5,4 @@ dist
 .verify
 packages/core/README.md
 packages/core/LICENSE
+packages/core/THIRD_PARTY_NOTICES.md

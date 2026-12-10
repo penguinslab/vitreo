@@ -21,7 +21,7 @@ const pkg = JSON.parse(readFileSync(join(PKG_DIR, "package.json"), "utf8"));
 
 // Only these may be in the tarball. Anything else (tests, TypeScript sources, dotfiles) fails the check.
 const ALLOWED = [
-  /^package\.json$/, /^README\.md$/, /^LICENSE$/,
+  /^package\.json$/, /^README\.md$/, /^LICENSE$/, /^THIRD_PARTY_NOTICES\.md$/,
   /^dist\/[\w/.-]+\.(js|js\.map|d\.ts|css)$/,
   /^src\/[\w-]+\.css$/, /^src\/tokens\.json$/,
 ];

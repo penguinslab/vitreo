@@ -9,6 +9,8 @@
  *    colour is invisible anyway.
  *
  * `outline-fg` is 21:1 in dark and the ink colour in light, so WCAG 1.4.11 (3:1 for UI parts) is met trivially.
+ *
+ * Reference: Sun* Design System Nova (https://github.com/sun-asterisk/nova, MIT), `.claude/rules/design-foundation.md` §5.1.
  */
 export const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 outline-fg";

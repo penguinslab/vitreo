@@ -5,6 +5,8 @@
  *
  * Placeholders wait in the same place and shape as the content, and the content fades in where they were. The gate
  * requires an `error` branch, so a failed read can never be rendered as an empty list.
+ *
+ * Reference: Bencho "Skeleton morph" (https://bencho.dev/blocks/skeleton-morph, MIT).
  */
 
 import type { CSSProperties, ReactNode } from "react";

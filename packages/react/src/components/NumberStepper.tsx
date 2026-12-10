@@ -12,6 +12,8 @@
  * (`setX(v => next(v))`).
  *
  * Not to be confused with `Stepper` (prev/next navigation). This is value input, announced as `role="spinbutton"`.
+ *
+ * Reference: Bencho "Drag stepper" (https://bencho.dev/blocks/stepper, MIT).
  */
 
 import { useCallback, useEffect, useRef } from "react";

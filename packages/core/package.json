@@ -35,13 +35,14 @@
   "files": [
     "dist",
     "src/*.css",
-    "src/tokens.json"
+    "src/tokens.json",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "build": "tsup && node scripts/bundle-react.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "prepack": "cp ../../README.md ../../LICENSE ."
+    "prepack": "cp ../../README.md ../../LICENSE ../../THIRD_PARTY_NOTICES.md ."
   },
   "devDependencies": {
     "tsup": "^8.5.0",
