@@ -8,5 +8,6 @@ export default defineConfig({
   clean: true,
   target: "es2022",
   external: ["react", "react-dom", "react/jsx-runtime", "motion", "motion/react"],
-  banner: { js: '"use client";' },
+  // "use client" goes on dist/index.js only (scripts/use-client.mjs). The engine entry and the shared chunk are plain
+  // functions and constants: server code (e.g. a Next.js layout calling glassBootstrapScript) must be able to call them.
 });

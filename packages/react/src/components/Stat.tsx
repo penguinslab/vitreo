@@ -1,5 +1,7 @@
 "use client";
 
+import { useText } from "../providers/text";
+
 /**
  * Current / goal / remaining as one set. The remaining amount ("N to go") is the lead; current and goal are
  * secondary. Reaching the goal is shown quietly. Numbers use the tabular data font.
@@ -36,9 +38,12 @@ export function Stat({
   direction = "up",
   className = "",
   barClassName = "bg-info",
-  remainingText = (n) => `${n} to go`,
-  doneText = "Done",
+  remainingText: remainingProp,
+  doneText: doneProp,
 }: StatProps) {
+  const t = useText();
+  const remainingText = remainingProp ?? t.statRemaining;
+  const doneText = doneProp ?? t.statDone;
   const remaining = direction === "up" ? goal - current : current - goal;
   const done = remaining <= 0;
   const progress = goal !== 0 ? Math.min(1, Math.max(0, current / goal)) : 0;

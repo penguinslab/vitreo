@@ -29,7 +29,7 @@
     "registry"
   ],
   "scripts": {
-    "build": "tsup && node scripts/build-css.mjs && node scripts/build-registry.mjs",
+    "build": "tsup && node scripts/use-client.mjs && node scripts/build-css.mjs && node scripts/build-registry.mjs",
     "build:registry": "node scripts/build-registry.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

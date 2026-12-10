@@ -65,6 +65,10 @@ import "@penguinslab/vitreo/react/styles.css";
 import { GlassProvider, Segmented, GlassSlider } from "@penguinslab/vitreo/react";
 ```
 
+Set the glass before first paint with `glassBootstrapScript()` from `@penguinslab/vitreo/react/engine`. That entry has no `"use client"`, so a server layout can call it. To keep settings an app already saved under its own localStorage key, pass the key to both: `<GlassProvider storageKey="app:glass">` and `glassBootstrapScript("app:glass")`. If the app pins a bar to the bottom of the screen, set `--vitreo-bottom-inset` on `:root` (any length, `env()` works) and pop-ups such as `DatePicker` stay above it.
+
+The components speak English by default. `<GlassProvider text={jaText}>` (or `<TextProvider>`) sets every component's default text at once, including components used inside others; a prop still wins. `jaText` ships with the package, and `VitreoText` is the shape for your own.
+
 Or copy one component and own it: `npx shadcn add https://penguinslab.github.io/vitreo/r/segmented.json`. It brings its dependencies and `styles/vitreo.css`; import that file once from your global CSS (`@import "./styles/vitreo.css";`).
 
 **Small controls without React**

@@ -3,6 +3,7 @@
 import { MenuButton } from "./MenuButton";
 import { FOCUS_RING } from "../lib/focus-ring";
 import { FIELD_BUTTON_CLASS } from "./Input";
+import { useText } from "../providers/text";
 
 export type SelectOption<V extends string = string> = { value: V; label: string };
 
@@ -23,7 +24,7 @@ export function Select<V extends string = string>({
   onChange,
   id,
   label,
-  placeholder = "Select",
+  placeholder: placeholderProp,
   disabled,
   describedBy,
   required,
@@ -46,6 +47,8 @@ export function Select<V extends string = string>({
   /** Replace the field look (small fields in dense lists). The focus ring is always kept. */
   buttonClassName?: string;
 }) {
+  const t = useText();
+  const placeholder = placeholderProp ?? t.select;
   const current = options.find((o) => o.value === value);
   return (
     <MenuButton

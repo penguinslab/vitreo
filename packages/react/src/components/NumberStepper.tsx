@@ -12,11 +12,14 @@
  * (`setX(v => next(v))`).
  *
  * Not to be confused with `Stepper` (prev/next navigation). This is value input, announced as `role="spinbutton"`.
+ *
+ * Reference: Bencho "Drag stepper" (https://bencho.dev/blocks/stepper, MIT).
  */
 
 import { useCallback, useEffect, useRef } from "react";
 import { Button } from "./Button";
 import { FOCUS_RING } from "../lib/focus-ring";
+import { useText } from "../providers/text";
 
 /** Press duration before repeating starts. Shorter presses are a tap (one step). */
 export const HOLD_DELAY_MS = 400;
@@ -64,8 +67,10 @@ export function NumberStepper({
   incLabel,
   canDec = true,
   canInc = true,
-  dragHint = "Drag sideways to change quickly",
+  dragHint: dragHintProp,
 }: NumberStepperProps) {
+  const t = useText();
+  const dragHint = dragHintProp ?? t.dragHint;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const drag = useRef<{ x: number; applied: number } | null>(null);
   // Keep repeating with the latest onStep / limits even if props change mid-repeat.

@@ -1,6 +1,6 @@
 {
   "name": "@penguinslab/vitreo",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Liquid Glass for the web and for AI agents: a WebGL2 stage that bends what lies under glass, React components, design tokens, and rules an agent can follow.",
   "license": "MIT",
   "type": "module",
@@ -35,13 +35,14 @@
   "files": [
     "dist",
     "src/*.css",
-    "src/tokens.json"
+    "src/tokens.json",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "build": "tsup && node scripts/bundle-react.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "prepack": "cp ../../README.md ../../LICENSE ."
+    "prepack": "cp ../../README.md ../../LICENSE ../../THIRD_PARTY_NOTICES.md ."
   },
   "devDependencies": {
     "tsup": "^8.5.0",

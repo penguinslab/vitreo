@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { DatePicker, type DatePickerLabels } from "./DatePicker";
 import { FOCUS_RING } from "../lib/focus-ring";
 import { FIELD_BUTTON_CLASS } from "./Input";
+import { useText } from "../providers/text";
 
 /**
  * 2026-11-09 → a localized long date. Read as a wall-clock date (no timezone shift).
@@ -35,9 +36,10 @@ export function DateField({
   id,
   clearable,
   max,
-  placeholder = "Choose date",
+  placeholder: placeholderProp,
   disabled,
   locale,
+  formatDate,
   pickerLabels,
   className = "",
   buttonClassName,
@@ -53,11 +55,19 @@ export function DateField({
   placeholder?: string;
   disabled?: boolean;
   locale?: string;
+  /** Own date text instead of `Intl` (`short` = the narrow form shown in the field). Overrides `locale` for the field. */
+  formatDate?: (date: string, short: boolean) => string;
   pickerLabels?: Partial<DatePickerLabels>;
   className?: string;
   buttonClassName?: string;
 }) {
+  const t = useText();
   const [open, setOpen] = useState(false);
+  const placeholder = placeholderProp ?? t.chooseDate;
+  const loc = locale ?? t.locale;
+  // An explicit locale beats the dictionary's own formatter.
+  const fmt = formatDate ?? (locale ? undefined : t.formatDate);
+  const show = (date: string, short: boolean) => (fmt ? fmt(date, short) : formatFieldDate(date, short, loc));
   const btn = useRef<HTMLButtonElement>(null);
   return (
     <div className={`relative ${className}`}>
@@ -69,12 +79,12 @@ export function DateField({
         disabled={disabled}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={`${label}: ${value ? formatFieldDate(value, false, locale) : placeholder}`}
+        aria-label={`${label}: ${value ? show(value, false) : placeholder}`}
         onClick={() => setOpen((v) => !v)}
         className={`${buttonClassName ?? FIELD_BUTTON_CLASS} ${FOCUS_RING}`}
       >
         <span className={`min-w-0 flex-1 truncate font-data ${value ? "" : "text-fg-3"}`}>
-          {value ? formatFieldDate(value, true, locale) : placeholder}
+          {value ? show(value, true) : placeholder}
         </span>
         <svg
           aria-hidden
@@ -100,7 +110,7 @@ export function DateField({
             btn.current?.focus();
           }}
           max={max}
-          locale={locale}
+          locale={loc}
           labels={pickerLabels}
           onClear={clearable && value ? () => onChange("") : undefined}
         />

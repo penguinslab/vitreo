@@ -24,6 +24,7 @@ import {
 import { registerLens, unregisterLens, useCanvasApi } from "./lens-registry";
 import { installGlassPress } from "../engine/glass-press";
 import { installPressOrigin } from "../engine/motion";
+import { TextProvider, type VitreoText } from "./text";
 
 /**
  * Provides the glass settings (refraction, highlight, blur, motion, wash). **Mount once, always** (at the app root).
@@ -70,10 +71,12 @@ function isCoarse(): boolean {
 /* ---------- stored settings (localStorage is the source of truth, read via useSyncExternalStore) ----------
    setState inside an effect would cascade re-renders, so it is read as an external store. */
 const settingSubs = new Set<() => void>();
+/** The key the provider reads and writes. Set from `<GlassProvider storageKey>`; one provider per page. */
+let storageKey = GLASS_STORAGE_KEY;
 let settingCache: { raw: string | null; coarse: boolean; value: GlassSettings } | null = null;
 function readRaw(): string | null {
   try {
-    return localStorage.getItem(GLASS_STORAGE_KEY);
+    return localStorage.getItem(storageKey);
   } catch {
     return null;
   }
@@ -90,7 +93,7 @@ const SERVER_SETTINGS = defaultGlass(false);
 function subscribeSettings(f: () => void) {
   settingSubs.add(f);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === GLASS_STORAGE_KEY) f();
+    if (e.key === storageKey) f();
   };
   window.addEventListener("storage", onStorage);
   return () => {
@@ -111,7 +114,25 @@ function subscribeReducedTransparency(f: () => void) {
   return () => m.removeEventListener("change", f);
 }
 
-export function GlassProvider({ children }: { children: ReactNode }) {
+export function GlassProvider({
+  children,
+  storageKey: key = GLASS_STORAGE_KEY,
+  text,
+}: {
+  children: ReactNode;
+  /** Default text of the components (e.g. `jaText`). Same as wrapping the app in `<TextProvider text>`. */
+  text?: Partial<VitreoText>;
+  /**
+   * localStorage key for the settings. Pass the same key to `glassBootstrapScript(key)` so the first paint matches.
+   * Use it to keep settings an app saved under its own key before it moved to vitreo.
+   */
+  storageKey?: string;
+}) {
+  // Assigned during render, before the external store below is read.
+  if (storageKey !== key) {
+    storageKey = key;
+    settingCache = null;
+  }
   const settings = useSyncExternalStore(subscribeSettings, settingsSnapshot, () => SERVER_SETTINGS);
   // false on the server and during hydration (stored value not read yet)
   const ready = useSyncExternalStore(noopSubscribe, () => true, () => false);
@@ -140,7 +161,7 @@ export function GlassProvider({ children }: { children: ReactNode }) {
   const update = useCallback<GlassContextValue["update"]>((key, value) => {
     const next = { ...settingsSnapshot(), [key]: value };
     try {
-      localStorage.setItem(GLASS_STORAGE_KEY, JSON.stringify(next));
+      localStorage.setItem(storageKey, JSON.stringify(next));
     } catch {
       /* storage unavailable (private browsing etc.): settings stay as they are */
     }
@@ -162,7 +183,9 @@ export function GlassProvider({ children }: { children: ReactNode }) {
 
   return (
     <GlassContext.Provider value={value}>
-      <MotionConfig reducedMotion={settings.motion === "reduced" ? "always" : "user"}>{children}</MotionConfig>
+      <MotionConfig reducedMotion={settings.motion === "reduced" ? "always" : "user"}>
+        <TextProvider text={text}>{children}</TextProvider>
+      </MotionConfig>
     </GlassContext.Provider>
   );
 }

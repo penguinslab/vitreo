@@ -5,9 +5,12 @@
  *
  * Placeholders wait in the same place and shape as the content, and the content fades in where they were. The gate
  * requires an `error` branch, so a failed read can never be rendered as an empty list.
+ *
+ * Reference: Bencho "Skeleton morph" (https://bencho.dev/blocks/skeleton-morph, MIT).
  */
 
 import type { CSSProperties, ReactNode } from "react";
+import { useText } from "../providers/text";
 
 /** Pulse only when motion is allowed (static bars under reduced motion). */
 const PULSE = "motion-safe:animate-pulse";
@@ -32,7 +35,7 @@ export function SkeletonRows({
   count = 6,
   rowClassName = "h-16",
   className = "flex flex-col gap-2",
-  label = "Loading",
+  label: labelProp,
   onSurface = false,
 }: {
   count?: number;
@@ -41,6 +44,8 @@ export function SkeletonRows({
   label?: string;
   onSurface?: boolean;
 }) {
+  const t = useText();
+  const label = labelProp ?? t.loading;
   return (
     // Live regions read text content, not aria-label, so announce via hidden text.
     <div role="status" className={`${PULSE} ${className}`}>
@@ -55,7 +60,7 @@ export function SkeletonRows({
 /** A placeholder that traces a known shape (chart, number, rows). Place bars with `SkeletonBar`. */
 export function SkeletonShape({
   className = "",
-  label = "Loading",
+  label: labelProp,
   silent = false,
   children,
 }: {
@@ -65,6 +70,8 @@ export function SkeletonShape({
   silent?: boolean;
   children: ReactNode;
 }) {
+  const t = useText();
+  const label = labelProp ?? t.loading;
   return (
     <div role={silent ? "presentation" : "status"} className={`${PULSE} ${className}`}>
       {!silent && <span className="sr-only">{label}</span>}

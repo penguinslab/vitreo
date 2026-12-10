@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { Button } from "./Button";
 import { EmptyState } from "./EmptyState";
 import { LoadGate, SkeletonRows } from "./Skeleton";
+import { enText, useText, type VitreoText } from "../providers/text";
 
 /**
  * Shared parts for the three read states (loading, failed, empty).
@@ -18,9 +19,9 @@ import { LoadGate, SkeletonRows } from "./Skeleton";
 export type ReadSurface = "page" | "card" | "glass" | "sheet";
 
 /** Default failure sentence. */
-export function readFailedMessage(noun: string): string {
+export function readFailedMessage(noun: string, text: Pick<VitreoText, "readFailed"> = enText): string {
   // An empty noun is for rows whose label already says what it is.
-  return noun ? `Couldn't load ${noun}.` : "Couldn't load.";
+  return text.readFailed(noun);
 }
 
 /** Busy state for a retry button (shows the press is in effect; failures stay in the caller's data layer). */
@@ -57,8 +58,8 @@ export function ReadFailure({
   detail,
   onRetry,
   surface = "page",
-  retryLabel = "Try again",
-  retryingLabel = "Loading…",
+  retryLabel: retryLabelProp,
+  retryingLabel: retryingLabelProp,
   className = "",
 }: {
   message: string;
@@ -70,6 +71,9 @@ export function ReadFailure({
   retryingLabel?: string;
   className?: string;
 }) {
+  const t = useText();
+  const retryLabel = retryLabelProp ?? t.retry;
+  const retryingLabel = retryingLabelProp ?? t.loadingEllipsis;
   const { busy, retry } = useRetry(onRetry ?? (() => {}));
   return (
     <div role="alert" className={className}>
@@ -130,15 +134,16 @@ export function ReadBlock({
   className?: string;
   children: ReactNode;
 }) {
+  const t = useText();
   return (
     <div className={className}>
       <LoadGate
         loading={loading}
         error={error}
-        failed={<ReadFailure message={readFailedMessage(noun)} detail={detail} onRetry={onRetry} surface={surface} />}
+        failed={<ReadFailure message={t.readFailed(noun)} detail={detail} onRetry={onRetry} surface={surface} />}
         skeleton={skeleton ?? <SkeletonRows count={3} rowClassName="h-14" onSurface={surface === "card"} />}
       >
-        {empty ? <EmptyState label={emptyLabel ?? `No ${noun} yet`} icon={emptyIcon} action={emptyAction} /> : children}
+        {empty ? <EmptyState label={emptyLabel ?? t.empty(noun)} icon={emptyIcon} action={emptyAction} /> : children}
       </LoadGate>
     </div>
   );
@@ -156,9 +161,9 @@ export function ReadInline({
   onRetry,
   surface = "page",
   emptyText,
-  loadingText = "Loading…",
-  loadingLabel = "Loading",
-  retryLabel = "Try again",
+  loadingText: loadingTextProp,
+  loadingLabel: loadingLabelProp,
+  retryLabel: retryLabelProp,
   className = "text-caption",
   children,
 }: ReadStatus & {
@@ -170,11 +175,15 @@ export function ReadInline({
   className?: string;
   children: ReactNode;
 }) {
+  const t = useText();
+  const loadingText = loadingTextProp ?? t.loadingEllipsis;
+  const loadingLabel = loadingLabelProp ?? t.loading;
+  const retryLabel = retryLabelProp ?? t.retry;
   const { busy, retry } = useRetry(onRetry ?? (() => {}));
   if (error) {
     return (
       <span role="alert" className={`inline-flex flex-wrap items-baseline gap-x-2 ${className}`}>
-        <span className={DANGER_TEXT[surface]}>{readFailedMessage(noun)}</span>
+        <span className={DANGER_TEXT[surface]}>{t.readFailed(noun)}</span>
         {onRetry && (
           <Button
             variant="secondary"
@@ -192,7 +201,7 @@ export function ReadInline({
   if (loading) {
     return (
       <span role="status" className={`text-fg-3 ${className}`}>
-        {!/^[—\-…·]+$/.test(loadingText) ? (
+        {!/^[—\-…·・]+$/.test(loadingText) ? (
           loadingText
         ) : (
           <>
@@ -203,7 +212,7 @@ export function ReadInline({
       </span>
     );
   }
-  if (empty) return <span className={`text-fg-2 ${className}`}>{emptyText ?? `No ${noun} yet`}</span>;
+  if (empty) return <span className={`text-fg-2 ${className}`}>{emptyText ?? t.empty(noun)}</span>;
   return <>{children}</>;
 }
 

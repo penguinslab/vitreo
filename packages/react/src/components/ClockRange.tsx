@@ -1,10 +1,14 @@
 "use client";
 
+import { enText, useText } from "../providers/text";
+
 /**
  * A 24-hour dial with an arc for "from when to when" (read only; no dragging).
  *
  * Why a circle and not a bar: ranges that cross midnight split a horizontal time axis into two pieces. On a circle
  * it stays one arc, and overlaying a target band shows the drift as an angle at a glance.
+ *
+ * Reference: Bencho "Range dial" (https://bencho.dev/blocks/sleep, MIT): the tick ring and the band between two points.
  */
 
 const SIZE = 160;
@@ -56,7 +60,7 @@ function fmt(min: number): string {
 
 /** Duration label: 430 → "7h 10m", 420 → "7h". */
 export function durationLabel(span: number): string {
-  return `${Math.floor(span / 60)}h${span % 60 ? ` ${span % 60}m` : ""}`;
+  return enText.duration(span);
 }
 
 export type ClockRangeProps = {
@@ -70,12 +74,34 @@ export type ClockRangeProps = {
   centerNote?: string;
   /** Accessible name ("Quiet hours"). */
   label: string;
+  /** Class of the range arc (a stroke colour such as `stroke-accent`). */
+  arcClassName?: string;
+  /** Length label for the centre when `center` is not given. Defaults to the dictionary (`TextProvider`); in English, `durationLabel` ("7h 10m"). */
+  formatDuration?: (minutes: number) => string;
+  /**
+   * Accessible description of the range. Receives the times already formatted as "HH:MM".
+   * Defaults to "Label: 23:40 to 06:50 (target 23:00–07:00)".
+   */
+  describe?: (label: string, start: string, end: string, target?: { start: string; end: string }) => string;
 };
 
-export function ClockRange({ start, end, target, center, centerNote, label }: ClockRangeProps) {
+export function ClockRange({
+  start,
+  end,
+  target,
+  center,
+  centerNote,
+  label,
+  arcClassName = "stroke-accent",
+  formatDuration: formatDurationProp,
+  describe: describeProp,
+}: ClockRangeProps) {
+  const t = useText();
+  const formatDuration = formatDurationProp ?? t.duration;
+  const describe = describeProp ?? t.clockRange;
   const span = (((end - start) % 1440) + 1440) % 1440;
-  const mainText = center ?? durationLabel(span);
-  const desc = `${label}: ${fmt(start)} to ${fmt(end)}${target ? ` (target ${fmt(target.start)}–${fmt(target.end)})` : ""}`;
+  const mainText = center ?? formatDuration(span);
+  const desc = describe(label, fmt(start), fmt(end), target ? { start: fmt(target.start), end: fmt(target.end) } : undefined);
 
   return (
     <figure className="m-0 inline-flex flex-col items-center">
@@ -104,7 +130,7 @@ export function ClockRange({ start, end, target, center, centerNote, label }: Cl
         {target && (
           <path d={arcPath(target.start, target.end, R)} fill="none" strokeWidth={10} strokeLinecap="round" className="stroke-fill-strong" />
         )}
-        <path d={arcPath(start, end, R)} fill="none" strokeWidth={6} strokeLinecap="round" className="stroke-accent" />
+        <path d={arcPath(start, end, R)} fill="none" strokeWidth={6} strokeLinecap="round" className={arcClassName} />
         <text x={C} y={C - 2} textAnchor="middle" className="fill-fg font-data text-body-lg font-semibold">
           {mainText}
         </text>

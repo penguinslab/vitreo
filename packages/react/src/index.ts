@@ -5,6 +5,8 @@ export { default as GlassStage } from "./providers/GlassStage";
 export type { GlassStageProps } from "./providers/GlassStage";
 export { default as Float, InStageProvider } from "./providers/Float";
 export { useExitGhost } from "./providers/useExitGhost";
+export { TextProvider, useText, enText, jaText } from "./providers/text";
+export type { VitreoText } from "./providers/text";
 export { registerLens, unregisterLens, useCanvasApi } from "./providers/lens-registry";
 
 // Components

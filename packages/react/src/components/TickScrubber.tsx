@@ -6,10 +6,13 @@
  *
  * Not a replacement for a number field: values outside the range or fine values go in a field. This is for setting
  * "about this much" in one gesture. Put it next to a number field that shares the same state.
+ *
+ * Reference: Bencho "Progress ticks" (https://bencho.dev/blocks/progress, MIT).
  */
 
 import { useRef, useState } from "react";
 import { FOCUS_RING } from "../lib/focus-ring";
+import { useText } from "../providers/text";
 
 export type TickScrubberProps = {
   label: string;
@@ -52,9 +55,12 @@ export function TickScrubber({
   tickEvery = step,
   majorEvery = 5,
   unit = "",
-  format = (v) => v.toLocaleString(),
-  outOfRangeText = (f) => `Outside the range (${f})`,
+  format: formatProp,
+  outOfRangeText: outOfRangeProp,
 }: TickScrubberProps) {
+  const t = useText();
+  const format = formatProp ?? ((v: number) => v.toLocaleString(t.locale));
+  const outOfRangeText = outOfRangeProp ?? t.outOfRange;
   const track = useRef<HTMLDivElement>(null);
   /** Value when scrubbing started. null = not touching (no difference shown). */
   const [origin, setOrigin] = useState<number | null>(null);
