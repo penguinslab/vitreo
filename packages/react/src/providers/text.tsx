@@ -66,6 +66,8 @@ export type VitreoText = {
   /** ClockRange spoken description; times arrive as "HH:MM". */
   clockRange: (label: string, start: string, end: string, target?: { start: string; end: string }) => string;
   /** Stat. */
+  /** NumberStepper's plus sign. Japanese fonts draw an ASCII "+" smaller than the "−" beside it, so ja uses the fullwidth "＋" */
+  plusSign: string;
   statRemaining: (n: string) => string;
   statDone: string;
   /** ThinkingTrace. */
@@ -116,6 +118,7 @@ export const enText: VitreoText = {
   duration: (span) => `${Math.floor(span / 60)}h${span % 60 ? ` ${span % 60}m` : ""}`,
   clockRange: (label, start, end, target) =>
     `${label}: ${start} to ${end}${target ? ` (target ${target.start}–${target.end})` : ""}`,
+  plusSign: "+",
   statRemaining: (n) => `${n} to go`,
   statDone: "Done",
   traceWorking: "Working",
@@ -172,6 +175,7 @@ export const jaText: VitreoText = {
   duration: (span) => `${Math.floor(span / 60)}時間${span % 60 ? `${span % 60}分` : ""}`,
   clockRange: (label, start, end, target) =>
     `${label}: ${start} から ${end}${target ? `（目標 ${target.start}〜${target.end}）` : ""}`,
+  plusSign: "＋",
   statRemaining: (n) => `あと ${n}`,
   statDone: "達成",
   traceWorking: "作業中",

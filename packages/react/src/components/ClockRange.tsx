@@ -1,6 +1,6 @@
 "use client";
 
-import { enText, useText } from "../providers/text";
+import { enText, useText, type VitreoText } from "../providers/text";
 
 /**
  * A 24-hour dial with an arc for "from when to when" (read only; no dragging).
@@ -58,9 +58,9 @@ function fmt(min: number): string {
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 }
 
-/** Duration label: 430 → "7h 10m", 420 → "7h". */
-export function durationLabel(span: number): string {
-  return enText.duration(span);
+/** Duration label: 430 → "7h 10m", 420 → "7h". Pass a dictionary (`jaText`) for another language: a plain function can't read `TextProvider`. */
+export function durationLabel(span: number, text: Pick<VitreoText, "duration"> = enText): string {
+  return text.duration(span);
 }
 
 export type ClockRangeProps = {

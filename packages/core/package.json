@@ -1,6 +1,6 @@
 {
   "name": "@penguinslab/vitreo",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Liquid Glass for the web and for AI agents: a WebGL2 stage that bends what lies under glass, React components, design tokens, and rules an agent can follow.",
   "license": "MIT",
   "type": "module",

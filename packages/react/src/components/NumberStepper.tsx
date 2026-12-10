@@ -187,7 +187,7 @@ export function NumberStepper({
           onClick={onKeyClick(1)}
           onContextMenu={(e) => e.preventDefault()}
         >
-          +
+          {t.plusSign}
         </Button>
       </div>
     </div>

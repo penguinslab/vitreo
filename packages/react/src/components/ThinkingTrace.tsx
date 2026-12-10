@@ -110,7 +110,7 @@ export function ThinkingTrace({
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => setOpen((v) => !v)}
-          className="min-h-11 w-full !justify-start gap-1.5 !px-0 text-left !font-normal hover:!bg-transparent"
+          className="min-h-11 w-full !justify-start !px-0 text-left !font-normal hover:!bg-transparent"
         >
           <AiMark />
           <span className="flex-1">{summary(steps)}</span>
