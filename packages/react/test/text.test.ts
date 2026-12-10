@@ -19,6 +19,9 @@ describe("text dictionaries", () => {
   it("ja", () => {
     expect(jaText.duration(430)).toBe("7時間10分");
     expect(jaText.duration(420)).toBe("7時間");
+    expect(durationLabel(430, jaText)).toBe("7時間10分");
+    expect(jaText.plusSign).toBe("＋");
+    expect(enText.plusSign).toBe("+");
     expect(readFailedMessage("タスク", jaText)).toBe("タスクを読み込めませんでした。");
     expect(readFailedMessage("", jaText)).toBe("読み込めませんでした。");
     expect(foldedSummary([{ id: "a", label: "検索", state: "failed" }], jaText)).toBe("「検索」で止まりました");
