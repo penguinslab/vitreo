@@ -1,0 +1,29 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm -r test
+      - name: Check the package
+        run: node scripts/package-check.mjs
+        env:
+          VITREO_DENYLIST: ${{ secrets.VITREO_DENYLIST }}
+      - run: node --test scripts/scan.test.mjs
+      - name: Check what would become public (repository, commits, site)
+        run: node scripts/publish-check.mjs
+        env:
+          VITREO_DENYLIST: ${{ secrets.VITREO_DENYLIST }}
+      - run: node skills/liquid-glass/scripts/glass-check.mjs contrast --tokens packages/core/src/tokens.json
+      - run: node --test skills/liquid-glass/scripts/glass-check.test.mjs
+      - run: node skills/liquid-glass/scripts/glass-check.mjs lint site/index.html site/world site/design-system/components packages/react/src

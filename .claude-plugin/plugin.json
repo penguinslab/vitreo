@@ -1,0 +1,11 @@
+{
+  "name": "liquid-glass",
+  "version": "0.1.0",
+  "description": "Liquid Glass UI for agents: material rules, HTML/React recipes and a checker.",
+  "repository": "https://github.com/penguinslab/vitreo",
+  "license": "MIT",
+  "author": {
+    "name": "Penguins Lab (@dory111111)",
+    "url": "https://github.com/dory111111"
+  }
+}

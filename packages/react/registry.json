@@ -1,0 +1,629 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "vitreo",
+  "homepage": "https://penguinslab.github.io/vitreo/",
+  "items": [
+    {
+      "name": "glass-engine",
+      "type": "registry:ui",
+      "title": "glass-engine",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/engine/exit-motion.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/engine/glass-canvas.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/engine/glass-press.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/engine/glass.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/engine/motion.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-utils",
+      "type": "registry:ui",
+      "title": "glass-utils",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/focus-ring.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/offscreen.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/selected.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-provider",
+      "type": "registry:ui",
+      "title": "glass-provider",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-engine.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/providers/Float.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/providers/GlassProvider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/providers/GlassStage.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/providers/lens-registry.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/providers/text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/providers/useExitGhost.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-mark",
+      "type": "registry:ui",
+      "title": "ai-mark",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/AiMark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "alert",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "button",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+        "https://penguinslab.github.io/vitreo/r/glass-utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "card",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "clock-range",
+      "type": "registry:ui",
+      "title": "clock-range",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ClockRange.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "confirm-sheet",
+      "type": "registry:ui",
+      "title": "confirm-sheet",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-engine.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ConfirmSheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-field",
+      "type": "registry:ui",
+      "title": "date-field",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/date-picker.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+        "https://penguinslab.github.io/vitreo/r/glass-utils.json",
+        "https://penguinslab.github.io/vitreo/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/DateField.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "date-picker",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/button.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+        "https://penguinslab.github.io/vitreo/r/glass-utils.json",
+        "https://penguinslab.github.io/vitreo/r/stepper.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/DatePicker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "empty-state",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/EmptyState.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-slider",
+      "type": "registry:ui",
+      "title": "glass-slider",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/GlassSlider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "grab-sheet",
+      "type": "registry:ui",
+      "title": "grab-sheet",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-engine.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+        "https://penguinslab.github.io/vitreo/r/use-draggable-sheet.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/GrabSheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "group-parts",
+      "type": "registry:ui",
+      "title": "group-parts",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/button.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/GroupParts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "hold-button",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/confirm-sheet.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+        "https://penguinslab.github.io/vitreo/r/glass-utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/HoldButton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "input",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+        "https://penguinslab.github.io/vitreo/r/glass-utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "list-row",
+      "type": "registry:ui",
+      "title": "list-row",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+        "https://penguinslab.github.io/vitreo/r/glass-utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ListRow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu-button",
+      "type": "registry:ui",
+      "title": "menu-button",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/MenuButton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "modal",
+      "type": "registry:ui",
+      "title": "modal",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/confirm-sheet.json",
+        "https://penguinslab.github.io/vitreo/r/glass-engine.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+        "https://penguinslab.github.io/vitreo/r/use-draggable-sheet.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Modal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-stepper",
+      "type": "registry:ui",
+      "title": "number-stepper",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/button.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+        "https://penguinslab.github.io/vitreo/r/glass-utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/NumberStepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "read-state",
+      "type": "registry:ui",
+      "title": "read-state",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/button.json",
+        "https://penguinslab.github.io/vitreo/r/empty-state.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+        "https://penguinslab.github.io/vitreo/r/skeleton.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ReadState.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "section-head",
+      "type": "registry:ui",
+      "title": "section-head",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/button.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/SectionHead.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "segmented",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Segmented.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "select",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+        "https://penguinslab.github.io/vitreo/r/glass-utils.json",
+        "https://penguinslab.github.io/vitreo/r/input.json",
+        "https://penguinslab.github.io/vitreo/r/menu-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "skeleton",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "stat",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Stat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "stepper",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/button.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "tag",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Tag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thinking-trace",
+      "type": "registry:ui",
+      "title": "thinking-trace",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/ai-mark.json",
+        "https://penguinslab.github.io/vitreo/r/button.json",
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ThinkingTrace.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tick-scrubber",
+      "type": "registry:ui",
+      "title": "tick-scrubber",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json",
+        "https://penguinslab.github.io/vitreo/r/glass-utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/TickScrubber.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "toggle",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-provider.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-draggable-sheet",
+      "type": "registry:ui",
+      "title": "use-draggable-sheet",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://penguinslab.github.io/vitreo/r/glass-engine.json",
+        "https://penguinslab.github.io/vitreo/r/glass-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/useDraggableSheet.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-styles",
+      "type": "registry:file",
+      "title": "glass-styles",
+      "description": "Tailwind v4 theme, glass material and component classes. Import it from your global CSS: @import \"./styles/vitreo.css\";",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/styles/theme.css",
+          "type": "registry:file",
+          "target": "styles/vitreo.css"
+        }
+      ]
+    }
+  ]
+}

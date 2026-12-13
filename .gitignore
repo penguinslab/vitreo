@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+*.log
+.verify
+packages/core/README.md
+packages/core/LICENSE
+packages/core/THIRD_PARTY_NOTICES.md

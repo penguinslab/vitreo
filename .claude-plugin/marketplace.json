@@ -1,0 +1,11 @@
+{
+  "name": "vitreo",
+  "owner": { "name": "Penguins Lab (@dory111111)", "url": "https://github.com/dory111111" },
+  "plugins": [
+    {
+      "name": "liquid-glass",
+      "source": "./",
+      "description": "Liquid Glass UI for agents: material rules, HTML/React recipes and a checker that catches glass-on-glass, unreadable labels and glass without a backdrop."
+    }
+  ]
+}
